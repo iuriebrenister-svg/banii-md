@@ -1,34 +1,37 @@
-# Banii mei · Moldova (actualizare automată)
+# Banii mei · Moldova (actualizare automată completă)
 
-Pagina `index.html` citește `data.json` la fiecare deschidere. Un script rulează automat
-pe GitHub la 8:00 și 12:00 (ora Chișinăului) și reîmprospătează `data.json`.
+Pagina `index.html` citește `data.json` la fiecare deschidere. Un robot pe GitHub îl reîmprospătează
+la 8:00 și 12:00 (ora Chișinăului), în două trepte:
 
-## Ce se actualizează singur
-- cursul oficial BNM (EUR, USD, RON), din XML-ul BNM;
-- cursurile băncilor (bancamea.md);
-- plafonul ANRE (dedus din prețurile maxime ale stațiilor), cele mai mici prețuri, mediile și toate stațiile din Chișinău (Petromap).
+## Treapta 1 · surse directe (gratuit, fără cheie)
+`scripts/update.py`: curs oficial BNM (XML), cursurile băncilor (bancamea.md), stațiile PECO din Chișinău
+și plafonul ANRE de azi (Petromap).
 
-## Ce NU se actualizează singur
-Depozite, eVMS, cashback, reduceri, cataloagele magazinelor. Acestea rămân cele din `data.json`.
-Cataloagele expirate și ofertele expirate se ascund automat după data de expirare, dar ofertele noi
-trebuie adăugate (prin chat cu Claude sau editând `data.json`).
+## Treapta 2 · Claude cu căutare web (are nevoie de cheie API, se plătește)
+`scripts/ai_update.py` actualizează ce nu se poate citi simplu dintr-o pagină:
+plafonul ANRE de mâine, sesiunea eVMS, depozitele, cashbackul și campaniile pe carduri,
+cataloagele supermarketurilor, reducerile din mall-uri. Fiecare secțiune este validată; dacă un rezultat
+arată greșit, rămâne valoarea veche. Treapta rulează doar dacă există secretul `ANTHROPIC_API_KEY`.
 
-## Instalare (o singură dată, ~10 minute, gratuit)
-1. Creează un cont pe github.com (dacă nu ai).
-2. Creează un depozit public nou, numit `banii-md` (butonul verde „New”).
-3. Încarcă în depozit fișierele din acest pachet: `index.html`, `data.json`, `README.md`,
-   folderul `scripts/` (cu `update.py`). Folosește „Add file → Upload files”.
-4. Fișierul din folderul ascuns `.github`: la „Add file → Create new file” scrie la nume
-   `.github/workflows/update.yml` și lipește conținutul fișierului `update.yml` din pachet. „Commit”.
-5. Settings → Actions → General → „Workflow permissions”: alege **Read and write permissions** → Save.
-6. Settings → Pages → „Build and deployment”: Source = „Deploy from a branch”, Branch = `main`, folder `/ (root)` → Save.
-7. Fila Actions → „Actualizare date” → „Run workflow”, ca să testezi prima rulare.
-8. Deschide `https://UTILIZATORUL-TAU.github.io/banii-md/`. Aceasta este adresa pe care o deschizi mereu, și de pe telefon.
+Cost orientativ: 6 apeluri cu căutare web pe rulare, la 2 rulări pe zi. Poate însemna zeci de dolari pe lună;
+verifică prețurile pe console.anthropic.com și pune o limită lunară de cheltuieli. Pentru a reduce costul,
+șterge două dintre orele din `cron` din `.github/workflows/update.yml` (de exemplu păstrează doar `0 5,6`).
+
+## Instalare (o singură dată)
+1. Creează un depozit public `banii-md` pe github.com.
+2. Încarcă `index.html`, `data.json`, `README.md` și folderul `scripts/` (cu `update.py` și `ai_update.py`).
+3. Creează fișierul `.github/workflows/update.yml` (Add file → Create new file) cu conținutul din pachet.
+4. Settings → Actions → General → Workflow permissions → **Read and write permissions** → Save.
+5. Settings → Pages → Deploy from a branch → `main` / root → Save.
+6. (Doar pentru treapta 2) Cheie API: console.anthropic.com → API keys → Create key. În GitHub:
+   Settings → Secrets and variables → Actions → New repository secret, nume `ANTHROPIC_API_KEY`, valoarea = cheia.
+7. Actions → „Actualizare date” → Run workflow, pentru primul test.
+8. Deschide `https://UTILIZATORUL-TAU.github.io/banii-md/`.
 
 ## Dacă ceva nu merge
-Fila Actions arată fiecare rulare. Mesajele `[EROARE] ...` spun care sursă a picat (site-ul și-a schimbat
-structura). Scriptul păstrează atunci valorile vechi pentru acea sursă și continuă cu celelalte.
+Fila Actions arată fiecare rulare. `[EROARE] ...` înseamnă că acea sursă a picat și a rămas valoarea veche.
+Nu am putut testa scripturile pe site-urile reale, doar logica lor pe date de test, deci prima rulare poate cere ajustări.
 
 ## Dacă deschizi `index.html` ca fișier local
 Un fișier local nu poate citi `data.json` din același folder. Înlocuiește `UTILIZATOR` din `index.html`
-(linia `DATA_URLS`) cu numele tău de utilizator GitHub; atunci pagina citește datele direct din depozit.
+(linia `DATA_URLS`) cu numele tău de utilizator GitHub.
