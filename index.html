@@ -67,7 +67,7 @@ details{border-bottom:1px dotted var(--bd);padding:9px 0}summary{cursor:pointer}
 <div id="stale" class="card" style="display:none"></div>
 <nav id="nav"></nav>
 <div id="v"></div>
-<p class="mu">Ultima actualizare a datelor: <span id="upd"></span>. Verifică întotdeauna condițiile la bancă. Nu este consultanță financiară.</p>
+<p class="mu">Ultima actualizare a datelor: <span id="upd"></span>. <button class="chip" id="refresh" type="button" onclick="loadData(true)">Reîncarcă datele</button> <span id="loadstatus" role="status" aria-live="polite"></span>. Verifică întotdeauna condițiile la bancă. Nu este consultanță financiară.</p>
 </main>
 <script>
 var tab='Valută',sub='Depozite',flt='Toate',T=['Valută','Bănci','VMS','Magazine','Carburanți'];
@@ -181,7 +181,7 @@ var CI={EUR:1,USD:2,RON:3};
 function best(c,s){var i=CI[c],v=null,n=[];FX.banks.forEach(function(b){var x=b[i]&&b[i][s];if(x==null)return;if(v===null||(s?x<v:x>v)){v=x;n=[b[0]]}else if(x===v)n.push(b[0])});return{v:v,n:n}}
 
 var LUNI=['ianuarie','februarie','martie','aprilie','mai','iunie','iulie','august','septembrie','octombrie','noiembrie','decembrie'];
-function chk(){var el=$('stale');if(!el)return;var m=String(UPD).match(/(\d+)\s+(\S+)\s+(\d{4})/);if(!m)return;var d=new Date(+m[3],LUNI.indexOf(m[2]),+m[1]),t=new Date();t.setHours(0,0,0,0);if(d<t){el.style.display='block';el.innerHTML='<b>Datele nu sunt de azi</b> (ultima actualizare: '+UPD+'). Pagina nu poate prelua singură date de pe alte site-uri. <a href="https://claude.ai/new?q='+encodeURIComponent('Actualizează datele aplicației Banii mei · Moldova (https://claude.ai/artifact/GAxb1i5f4ANQLqtExdaCFU) la data de azi: plafon ANRE, cursuri BNM și bănci, stații PECO din Chișinău și cataloage de magazine.')+'" target="_blank" rel="noopener">Cere actualizarea într-un chat nou</a>.'}else{el.style.display='none'}}
+function chk(){var el=$('stale');if(!el)return;var m=String(UPD).match(/(\d+)\s+(\S+)\s+(\d{4})/);if(!m)return;var ix=LUNI.indexOf(m[2]);if(ix<0)return;var d=new Date(+m[3],ix,+m[1]),t=new Date();t.setHours(0,0,0,0);if(d<t){el.style.display='block';el.innerHTML='<b>Unele date pot fi mai vechi decât ziua de azi.</b> Ultimul pachet publicat: '+UPD+'. La fiecare deschidere site-ul descarcă cel mai recent data.json disponibil; sursele externe sunt verificate automat de GitHub Actions, conform programului din proiect. Dacă o sursă nu răspunde, se păstrează ultima valoare validă.'}else{el.style.display='none'}}
 function ageTxt(){if(!window.SNAPT)return '';var m=Math.round((Date.now()-new Date(window.SNAPT))/6e4);return ' (acum '+(m<60?m+' min':Math.round(m/60)+' h')+(m>360?', posibil depășite':'')+')'}
 function nav(){document.body.dataset.t=tab;chk();$('ser').textContent=UPD;$('upd').textContent=UPD+ageTxt();$('nav').innerHTML=T.map(function(t){return '<button data-k="'+t+'" class="'+(t==tab?'on':'')+'" onclick="go(\''+t+'\')">'+t+'</button>'}).join('')}
 function go(t){tab=t;render()}
@@ -238,9 +238,12 @@ var EMB={"UPD":"15 decembrie 2026, 14:00","EVP":"14–28 decembrie 2026","FU":{"
 art();
 render();
 function applySnap(o){['UPD','EVP','FU','FX','DEP','EV','EVEND','CB','SM','CL','G','VMSA'].forEach(function(k){if(o[k]!==undefined)window[k]=o[k]});render()}
-var DATA_URLS=['data.json','https://raw.githubusercontent.com/UTILIZATOR/banii-md/main/data.json'];
-function loadData(){var i=0;function next(){if(i>=DATA_URLS.length)return;var u=DATA_URLS[i++];fetch(u+'?t='+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(o){window.SNAPT=o.updated||window.SNAPT;applySnap(o)}).catch(next)}next()}
-loadData();document.addEventListener('visibilitychange',function(){if(!document.hidden)loadData()});
+var DATA_URLS=['data.json'];
+var loading=false;
+function loadData(manual){if(loading)return;loading=true;var b=$('refresh'),st=$('loadstatus');if(b)b.disabled=true;if(st)st.textContent=' Se verifică datele…';fetch('data.json?t='+Date.now(),{cache:'no-store',credentials:'same-origin'}).then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}).then(function(o){var required=['FX','FU','DEP','EV','CB','SM','CL','G','VMSA'];if(!o||required.some(function(k){return o[k]===undefined}))throw new Error('Pachetul de date este incomplet');window.SNAPT=o.updated||window.SNAPT;applySnap(o);if(st)st.textContent=' · Date actualizate din fișierul publicat.'}).catch(function(e){if(st)st.textContent=' · Nu s-a putut descărca setul nou; se afișează ultima copie disponibilă. ('+e.message+')'}).finally(function(){loading=false;if(b)b.disabled=false})}
+loadData();
+document.addEventListener('visibilitychange',function(){if(!document.hidden)loadData()});
+window.addEventListener('pageshow',function(){loadData()});
 (async function(){try{if(!window.claude)return;var c=await window.claude.use('db');if(!c)return;c.doc('snapshot/latest').onSnapshot(function(sn){if(sn.exists){var d=sn.data();window.SNAPT=d.updated;applySnap(JSON.parse(d.json))}})}catch(e){}})();
 </script>
 </body>

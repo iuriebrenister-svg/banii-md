@@ -1,7 +1,8 @@
 # Banii mei · Moldova (actualizare automată, fără chei, gratuit)
 
-Pagina `index.html` citește `data.json` la fiecare deschidere. Un robot gratuit pe GitHub rulează
-`scripts/update.py` în fiecare oră și reîmprospătează `data.json`.
+Pagina `index.html` descarcă `data.json` fără cache la fiecare deschidere și când revii în filă. Butonul „Reîncarcă datele” permite verificarea manuală a celui mai recent fișier publicat. Un robot gratuit pe GitHub rulează `scripts/update.py` în fiecare oră și reîmprospătează `data.json`.
+
+Important: deschiderea paginii reîncarcă pachetul publicat, dar GitHub Pages este un serviciu static; browserul nu poate interoga în siguranță toate site-urile bancare și comerciale direct la fiecare vizită. Datele din surse sunt colectate în fundal de GitHub Actions, iar frecvența reală depinde de program și de disponibilitatea fiecărei surse.
 
 ## Ce se actualizează singur și de unde
 | Rubrică | Sursă |
@@ -16,7 +17,7 @@ Pagina `index.html` citește `data.json` la fiecare deschidere. Un robot gratuit
 | Promoții Moldindconbank | micb.md |
 | Licitații VMS | mf.gov.md |
 
-## Ce NU se actualizează singur
+## Ce NU se actualizează complet automat
 - Cashbackul maib gama, Paynet, Moldcell, Mastercard (Zilele Mastercard), reducerile din mall-uri și haine:
   paginile lor nu au o structură pe care s-o pot citi sigur. Rămân cele din `data.json`; cele expirate se
   ascund automat. Pentru ofertele noi îmi scrii „actualizează” în chat.
