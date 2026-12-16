@@ -29,8 +29,9 @@ Important: deschiderea paginii reîncarcă pachetul publicat, dar GitHub Pages e
 3. Add file → Create new file: `.github/workflows/update.yml`, cu conținutul din pachet. Commit.
 4. Settings → Actions → General → Workflow permissions → **Read and write permissions** → Save.
 5. Settings → Pages → Deploy from a branch → `main` / root → Save.
-6. Actions → „Actualizare date” → Run workflow (primul test).
-7. Deschide `https://UTILIZATORUL-TAU.github.io/banii-md/`.
+6. Actions → „Actualizare date” → Run workflow (test manual).
+7. Verifică rezultatul ultimei rulări: trebuie să apară verde „Success”, iar `data.json` să primească un commit nou dacă datele s-au schimbat.
+8. Deschide `https://iuriebrenister-svg.github.io/banii-md/`.
 
 ## Dacă ceva nu merge
 Fila Actions arată fiecare rulare. `[EROARE] ...` înseamnă că acea sursă a picat și a rămas valoarea veche;
