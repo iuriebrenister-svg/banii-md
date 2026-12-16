@@ -1,7 +1,7 @@
 # Banii mei · Moldova (actualizare automată, fără chei, gratuit)
 
 Pagina `index.html` citește `data.json` la fiecare deschidere. Un robot gratuit pe GitHub rulează
-`scripts/update.py` la 8:00 și 12:00 (ora Chișinăului) și reîmprospătează `data.json`.
+`scripts/update.py` în fiecare oră și reîmprospătează `data.json`.
 
 ## Ce se actualizează singur și de unde
 | Rubrică | Sursă |
