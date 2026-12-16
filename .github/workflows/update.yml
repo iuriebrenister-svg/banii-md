@@ -1,8 +1,8 @@
 name: Actualizare date
 on:
   schedule:
-    # 05:00, 06:00, 09:00, 10:00 UTC = 08:00 și 12:00 la Chișinău, vara și iarna
-    - cron: "0 5,6,9,10 * * *"
+    # în fiecare oră, la minutul 7 (GitHub poate întârzia câteva minute)
+    - cron: "7 * * * *"
   workflow_dispatch:
 permissions:
   contents: write
