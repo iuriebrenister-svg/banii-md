@@ -42,3 +42,13 @@ Nu este necesară cheia Anthropic și nu trebuie activată facturarea. Creează 
 Apoi adaug-o în GitHub: Settings → Secrets and variables → Actions → New repository secret, cu numele `GEMINI_API_KEY`.
 Nivelul gratuit are limite de utilizare care se pot schimba; verifică-le în Google AI Studio. Pe nivelul gratuit, Google poate folosi prompturile și răspunsurile pentru îmbunătățirea produselor sale.
 Fără secret, etapa AI este sărită, iar actualizarea directă a surselor continuă normal.
+
+## Ce s-a reparat (16 decembrie 2026)
+- **Plafonul ANRE** vine doar de pe anre.md. Înainte, `update.py` îl calcula ca maximul prețurilor din stații, deci putea fi greșit. Plafonul de mâine nu mai intră în istoric până nu devine valabil.
+- **Prețurile din stații** peste plafon sunt limitate la plafon (un preț peste plafon e vechi sau greșit). Se acceptă prețuri actualizate în ultimele 3 zile, nu doar „azi”; înainte, dimineața aproape toate stațiile rămâneau „fără preț” și pasul pica.
+- **Gemini nu mai suprascrie** depozitele, cataloagele și eVMS când au fost actualizate direct din surse în aceeași rulare. Cashbackul și mall-urile se îmbină după link: rândurile bune nu se mai șterg.
+- Gemini avea limita de 8000 de tokeni cu „gândire” activă, deci JSON-ul ieșea tăiat. Limita e 16000, cu gândirea oprită.
+- **Cataloagele** se îmbină cu lista existentă; înainte lista era înlocuită cu ce găsea croco.md și se pierdeau cardurile asociate.
+- **MICB** adaugă doar promoții de card, nu orice promoție de pe pagină, și nu mai șterge descrierile existente.
+- Ora din „Ultima actualizare” se schimbă doar dacă BNM sau ANRE au reușit. Fiecare sursă are propria oră în `data.json` → `src`.
+- `data.json` conține deja datele din 16 decembrie.
