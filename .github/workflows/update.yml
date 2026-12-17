@@ -1,52 +1,33 @@
-name: Auto Update Data
-
+name: Actualizare date
 on:
   schedule:
-    - cron: "*/30 * * * *"
+    # în fiecare oră, la minutul 7 (GitHub poate întârzia câteva minute)
+    - cron: "7 * * * *"
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - "scripts/**"
-
 permissions:
   contents: write
-
 concurrency:
-  group: auto-update-data
+  group: update
   cancel-in-progress: false
-
 jobs:
   update:
     runs-on: ubuntu-latest
+    env:
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Setup Python
-        uses: actions/setup-python@v5
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
         with:
-          python-version: "3.11"
-
-      - name: Install dependencies
+          python-version: "3.12"
+      - run: pip install requests beautifulsoup4 lxml google-genai
+      - name: Date din surse directe (BNM, bănci, stații)
+        run: python scripts/update.py
+      - name: Date cu Gemini și Google Search (ANRE de mâine, eVMS, depozite, cashback, cataloage)
+        if: env.GEMINI_API_KEY != ''
+        run: python scripts/ai_update.py
+      - name: Salvează dacă s-a schimbat ceva
         run: |
-          if [ -f requirements.txt ]; then pip install -r requirements.txt; fi
-
-      - name: Run update scripts
-        env:
-          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-        run: |
-          python scripts/update.py
-          if [ -f scripts/ai_update.py ]; then python scripts/ai_update.py; fi
-          python -m json.tool data.json > /dev/null
-
-      - name: Commit updated data.json
-        run: |
-          if [ -n "$(git status --porcelain data.json)" ]; then
-            git config user.name "github-actions[bot]"
-            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add data.json
-            git commit -m "chore: actualizare automată data.json"
-            git push
-          fi
+          git config user.name "banii-md-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add data.json
+          git diff --cached --quiet || (git commit -m "Actualizare date" && git pull --rebase && git push)
