@@ -1,251 +1,250 @@
 <!DOCTYPE html>
 <html lang="ro">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-  <meta http-equiv="Pragma" content="no-cache">
-  <meta http-equiv="Expires" content="0">
-  <title>Proiect — Actualizare automată</title>
-  <style>
-    body {
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      margin: 0;
-      padding: 24px;
-      line-height: 1.5;
-      color: #18181b;
-      background: #f4f4f5;
-    }
-    main {
-      max-width: 960px;
-      margin: 0 auto;
-    }
-    header {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 20px;
-    }
-    .updated-meta {
-      font-size: 0.9rem;
-      color: #52525b;
-    }
-    .section-block {
-      background: #ffffff;
-      border: 1px solid #e4e4e7;
-      border-radius: 10px;
-      padding: 16px 20px;
-      margin-bottom: 16px;
-    }
-    .auto-item {
-      padding: 10px 0;
-      border-bottom: 1px solid #f4f4f5;
-    }
-    .auto-item:last-child {
-      border-bottom: none;
-    }
-    .auto-item h4 {
-      margin: 0 0 4px;
-    }
-    .auto-item p {
-      margin: 0;
-      color: #3f3f46;
-    }
-    .auto-kv {
-      padding: 4px 0;
-    }
-  </style>
+<meta charset="utf-8">
+<title>Banii mei · Moldova</title>
+<meta name="claude:search" content="Aplicație pentru Republica Moldova: depozite bancare în lei de la toate cele 10 bănci, titluri de stat eVMS, cashback pentru cardurile maib, MICB, Eximbank, Moldcell Money și Paynet, reduceri la supermarketuri, mall-uri și magazine de haine, prețuri plafon ANRE la benzină și motorină, toate cele 128 de stații PECO din Chișinău cu prețuri și promoții, cel mai bun curs valutar la bănci și convertor între MDL, USD, EUR și RON. Seamănă cu un comparator financiar.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500;6..96,700&family=Hanken+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--paper:#E7EDE3;--card:#F5F8F1;--tx:#15251F;--mu:#4D6058;--bd:#C2CFBF;--wa:#A04A0A;--disp:'Bodoni Moda',Georgia,'Times New Roman',serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#0B1613;--card:#12201C;--tx:#E5EEE7;--mu:#9CB0A7;--bd:#294039;--wa:#E8A25E}}
+:root[data-theme="dark"]{--paper:#0B1613;--card:#12201C;--tx:#E5EEE7;--mu:#9CB0A7;--bd:#294039;--wa:#E8A25E}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+[data-t=Bănci],[data-k=Bănci]{--il:#0E6B54;--id:#5CCFAE}
+[data-t=VMS],[data-k=VMS]{--il:#1F3F8A;--id:#8FA9F0}
+[data-t=Cashback],[data-k=Cashback]{--il:#A3283E;--id:#F08A9C}
+[data-t=Magazine],[data-k=Magazine]{--il:#98590A;--id:#E5AE5C}
+[data-t=Carburanți],[data-k=Carburanți]{--il:#0B6573;--id:#5CC9D8}
+[data-t=Valută],[data-k=Valută]{--il:#5B3FA0;--id:#B7A0F2}
+body,nav button{--ink:var(--il,#0E6B54)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) :is(body,nav button){--ink:var(--id,#5CCFAE)}}
+:root[data-theme="dark"] :is(body,nav button){--ink:var(--id,#5CCFAE)}
+body{margin:0;background:var(--paper);color:var(--tx);font:16px/1.55 'Hanken Grotesk',system-ui,-apple-system,'Segoe UI',sans-serif;background-image:radial-gradient(circle at 15% 0,color-mix(in srgb,var(--ink) 9%,transparent),transparent 45%)}
+main{max-width:820px;margin:0 auto;padding:14px 14px 40px}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.bill{position:relative;overflow:hidden;background:var(--card);border:1px solid var(--ink);outline:1px solid var(--ink);outline-offset:-6px;padding:28px 24px 24px;margin-bottom:16px;transition:border-color .3s,outline-color .3s}
+.bill svg{display:block;width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:.6}
+.wv{position:absolute;left:0;right:0;bottom:0;height:72px;color:var(--ink);opacity:.17}
+.wv path{vector-effect:non-scaling-stroke;stroke-width:.9}
+.ro{position:absolute;right:-64px;top:-76px;width:280px;height:280px;color:var(--ink);opacity:.5}
+.ro path{stroke-dasharray:1;stroke-dashoffset:1;animation:dr 1.4s ease-out forwards;animation-delay:calc(var(--i)*45ms)}
+@keyframes dr{to{stroke-dashoffset:0}}
+@media (prefers-reduced-motion:reduce){.ro path{animation:none;stroke-dashoffset:0}}
+.tx{position:relative}
+h1{font:700 clamp(38px,9vw,58px)/1 var(--disp);color:var(--ink);margin:0 0 10px;transition:color .3s}
+.tx p{margin:0;max-width:32em;color:var(--mu)}
+.ser{display:inline-block;margin-top:14px;padding:3px 12px;border:1px solid var(--ink);color:var(--ink);font:700 14px var(--disp);letter-spacing:.12em;transition:color .3s,border-color .3s}
+nav{display:flex;gap:4px;overflow-x:auto;border-bottom:1px solid var(--ink);padding-bottom:0}
+nav button{flex:none;border:1px solid var(--bd);border-bottom:3px solid var(--ink);background:var(--card);color:var(--tx);padding:9px 15px 7px;border-radius:3px 3px 0 0;font:inherit;cursor:pointer}
+nav button.on{background:var(--ink);color:var(--paper);font-weight:700}
+#v{margin-top:16px}
+.card{background:var(--card);border:1px solid var(--bd);border-top:3px solid var(--ink);border-radius:2px;padding:16px;margin-bottom:14px}
+h2{font:700 21px/1.2 var(--disp);margin:0 0 12px}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+input,select{flex:1 1 110px;min-width:0;padding:10px;border:1px solid var(--bd);border-bottom:2px solid var(--ink);border-radius:2px;background:var(--paper);color:var(--tx);font:inherit}
+.mu{color:var(--mu);font-size:14px}
+.big{font:700 30px/1.1 var(--disp);color:var(--ink);font-variant-numeric:lining-nums}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.tbl{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:15px}
+th{font-weight:700;color:var(--ink);border-bottom:2px solid var(--ink)}
+td,th{padding:8px 7px;text-align:left;white-space:nowrap}td{border-bottom:1px solid var(--bd)}
+td.w{white-space:normal;min-width:180px}
+.bst{background:color-mix(in srgb,var(--ink) 16%,transparent);font-weight:700}
+.tag{font-size:12px;padding:1px 8px;border:1px solid var(--ink);color:var(--ink);border-radius:2px;margin-right:6px}
+.chip{flex:none;border:1px solid var(--ink);background:transparent;color:var(--ink);padding:6px 14px;border-radius:2px;font:inherit;cursor:pointer}
+.chip.on{background:var(--ink);color:var(--paper)}
+.exp{color:var(--wa)}.tag.exp{color:var(--wa);border-color:var(--wa)}
+a{color:var(--ink);text-underline-offset:3px}
+.item{padding:12px 0;border-bottom:1px dotted var(--bd)}.item:last-child{border:0}
+details{border-bottom:1px dotted var(--bd);padding:9px 0}summary{cursor:pointer}
+</style>
 </head>
 <body>
-  <main>
-    <header>
-      <h1>Panou proiect</h1>
-      <div class="updated-meta">
-        Ultima actualizare: <span data-last-updated>se încarcă...</span>
-      </div>
-    </header>
+<main>
+<header class="bill"><div class="wv" id="wv" aria-hidden="true"></div><div class="ro" id="ro" aria-hidden="true"></div><div class="tx"><h1>Banii mei</h1><p>Depozite, titluri de stat, cashback, reduceri, carburanți și curs valutar din Republica Moldova, într-un singur loc.</p><span class="ser" id="ser">Se încarcă data actualizării…</span><div class="row" style="margin-top:14px;position:relative"><button class="chip" id="refresh" type="button" onclick="loadData(true)">↻ Reîncarcă datele publicate</button><a class="chip" href="https://github.com/iuriebrenister-svg/banii-md/actions/workflows/update.yml" target="_blank" rel="noopener">Pornește actualizarea surselor ↗</a></div><p class="mu" id="loadstatus" role="status" aria-live="polite">Butonul de reîncărcare descarcă ultima versiune publicată. Pentru colectarea imediată din surse, folosește al doilea buton.</p></div></header>
+<div id="stale" class="card" style="display:none"></div>
+<nav id="nav"></nav>
+<div id="v"></div>
+<p class="mu">Ultima actualizare publicată: <span id="upd"></span>. Verifică întotdeauna condițiile la bancă. Nu este consultanță financiară.</p>
+</main>
+<script>
+var tab='Valută',sub='Depozite',flt='Toate',T=['Valută','Bănci','VMS','Magazine','Carburanți'];
+var VMSA=[];
+var $=function(i){return document.getElementById(i)};
+var f=function(n,d){d=d==null?2:d;return n.toLocaleString('ro-MD',{minimumFractionDigits:d,maximumFractionDigits:d})};
+var days=function(d){return Math.ceil((new Date(d)-new Date())/864e5)};
+var L=function(u,t){return '<a href="'+u+'" target="_blank" rel="noopener">'+t+'</a>'};
 
-    <div id="auto-sections-root"></div>
-  </main>
+var UPD='9 decembrie 2026',EVP='30 noiembrie – 14 decembrie 2026';
+var DEP=[
+[`EuroCreditBank · Depozit Sigur`,`13 luni, fix, min. 1.000 MDL, bonus inclus`,10,'https://www.ecb.md/depozit-select/'],
+[`Comerțbank · GOTIC`,`12 luni, min. 1.000 MDL, bonus inclus`,9.35,'https://comertbank.md/services/physical_person/deposits/?id=1'],
+[`FinComBank · Stabil+ Fix`,`13 luni, min. 1.000 MDL, bonus inclus`,9,'https://fincombank.com/ro/deposit-stabil-fix'],
+[`Energbank · ENERGO-Fix (online)`,`12 luni, fix, min. 1.000 MDL`,9,'https://www.energbank.com/ro/page/depozite'],
+[`Moldindconbank · Maestro`,`12 luni, fix, cu capitalizare, min. 1.000 MDL`,8.5,'https://micb.md/deposits/maestro/'],
+[`Victoriabank · Alături VB`,`12 luni, min. 5.000 MDL, bonus inclus`,8.5,'https://www.victoriabank.md/depozite/alaturi-vb'],
+[`Intesa Sanpaolo Bank (ex-Eximbank) · Classico Fix`,`12 luni, fix, min. 1.000 MDL`,8,'https://intesasanpaolobank.md/ro/deposit/depozitul-classico-fix'],
+[`maib · Classic`,`12 luni, min. 1.000 MDL, bonus inclus`,7,'https://www.maib.md/ro/persoane-fizice/depozite'],
+[`ProCredit Bank · ProClassic`,`12 luni, min. 20.000 MDL, bonus inclus`,5.25,'https://procreditbank.md/ro/proclassic'],
+[`OTP Bank (Mobiasbanca) · SMART`,`13 luni, rată mixtă, min. 5.000 MDL, bonus inclus`,5,'https://mobiasbanca.md/individuals-deposits']];
+var EV=[[1,9.05],[2,9.10],[3,9.15],[4,9.20]],EVEND='2026-12-14';
 
-  <script>
-  const AUTO_REFRESH_CONFIG = {
-    dataUrl: './data.json',
-    liveEndpoint: '',
-    refreshIntervalMs: 5 * 60 * 1000,
-    requestTimeoutMs: 12000,
-    ignoredKeys: ['updated_at', 'last_updated']
-  };
+var CB=[
+{g:'maib',t:'gama universal: cashback garantat 1–10%, doar în 3 categorii alese lunar',d:'Din 10 iulie 2025, cashbackul garantat de 0,5% la toate plățile a fost înlocuit. Acum alegi în maibank exact 3 categorii pe lună (nu aceeași categorie două luni la rând) și primești 1–10% la plăți de min. 100 MDL din acele categorii, max. 2.000 MDL/lună. Fără categorii alese, nu primești cashback garantat. Nu se acordă la numerar, schimb valutar, transferuri, utilități, taxe, asigurări și pariuri. Categorii posibile: supermarketuri și produse alimentare, îmbrăcăminte și încălțăminte, restaurante, stații PECO, sănătate etc. La creditul gama universal, cashbackul poate rambursa datoria, cu perioadă de grație până la 60 de zile.',u:'',l:'https://gama.maib.md/storage/instructiuni/anexa-1-Instructiunea-cashback-din-17.07.25.pdf'},
+{g:'maib',t:'gama universal: cashback de la parteneri, 1–15% (variază)',d:'La plăți de min. 100 MDL la comercianții din lista gama (Linella și Fidesco 1%, UPIM 2%, ENIGMA 5% etc.). Nu se cumulează cu cashbackul garantat pentru aceeași tranzacție: la un partener primești doar procentul partenerului. Procentele diferă între gama universal și gama premium. Lista actuală este pe gama.maib.md și în maibank.',u:'',l:'https://gama.maib.md/all-categories'},
+{g:'maib',t:'maib liber: rate 0% până la 12 luni la parteneri',d:'Cardul nu dă cashback: plătești în rate egale, fără dobândă și comisioane, la peste 6.000 de puncte comerciale partenere (lista pe libercard.md). Campaniile cu vouchere din 2026 s-au încheiat.',u:'',l:'https://libercard.md/all-categories'},
+{g:'maib',t:'Mastercard maib: 10% cashback la plățile prin EVO',d:'Plata serviciilor publice cu card Mastercard tokenizat în portofel digital. Max. 80 MDL per tranzacție, max. 5 cashback-uri pe lună per card.',u:'2026-12-31',l:'https://www.maib.md/en/promotii-maib/cashback-pentru-platile-prin-evo-in-continuare-cu-maib-si-mastercard'},
+{g:'MICB',t:'Carduri Premium Mastercard MICB: 10% la cumpărături online în weekend',d:'Doar pentru Platinum, Platinum Pudra și World Elite. Activezi Mastercard Days, tranzacție min. 300 MDL cu Apple Pay sau Google Pay, max. 500 MDL/lună.',u:'2026-12-31',l:'https://micb.md/en/promotions/ai-10-cashback-pentru-toate-cumparaturile-online-achitate-in-weekend-cu-cardurile-premium-mastercard-de-la-moldindconbank/'},
+{g:'MICB',t:'Visa MICB: concurs „Local” cu premii bănești',d:'Plătești cu Visa la comercianți locali. Este concurs, nu cashback garantat.',u:'2027-01-31',l:'https://micb.md/'},
+{g:'Eximbank',t:'Nicio campanie proprie de cashback găsită',d:'Pentru cardurile Eximbank (acum Intesa Sanpaolo Bank) nu am găsit cashback sau campanii active. Dacă cardul tău este Mastercard, se aplică ofertele din categoria Mastercard.',u:'',l:'https://intesasanpaolobank.md'},
+{g:'Mastercard',t:'Zilele Mastercard · pachet Salarial și Social: 10% cashback în fiecare luni',d:'Pentru cardurile Mastercard salariale și sociale, la Linella, Farmacia Familiei, Rompetrol și Temu. Cumpărături de min. 100 MDL plătite prin portofel digital (Apple Pay, Google Pay), max. 100 MDL cashback per card, per partener, pe lună. Pachetul Premium dă 10% la cumpărături online în weekend (vezi MICB).',u:'2026-12-31',l:'https://diez.md/2026/05/12/zilele-mastercard-cashback-de-10-la-cumparaturi-in-zilele-de-luni-si-in-weekend/'},
+{g:'Mastercard',t:'10% cashback la biletele de avion',d:'Înregistrezi cardul pe priceless.com/avia. Achiziție min. 150 EUR, max. 25 EUR cashback per tranzacție, max. 5 recompense.',u:'2027-03-31',l:'https://tv8.md/2026/10/08/calatoreste-mai-avantajos-cu-mastercard-achita-biletele-de-avion-si-primeste-10-cashback-p/310425'},
+{g:'Moldcell',t:'Moldcell Visa Card: 300 MDL cashback garantat lunar',d:'Plătești min. 3.000 MDL într-o lună (POS sau online) și primești 300 MDL la începutul lunii următoare. Cardul Visa este virtual, în aplicația moldcell money, și poate fi deschis de oricine, indiferent de operator. Poate fi folosit cu Apple Pay și Google Pay.',u:'2026-12-31',l:'https://moldcell.md/rus/300-lei-keshbek-visa'},
+{g:'Moldcell',t:'Moldcell Visa Card: reducere 10% la Zolușca, Casa Curată și Casa Beauty',d:'Valabilă pentru plățile cu Moldcell Visa Card, conform regulamentului campaniei.',u:'2027-01-31',l:'https://moldcell.md/rus/moldcell-money/visa-card'},
+{g:'Moldcell',t:'Moldcell Visa Card: bonus de bun venit de 200 MDL',d:'Pentru utilizatorii noi, în perioada 18 septembrie – 31 decembrie 2026. Condițiile exacte sunt în regulamentul campaniei.',u:'2026-12-31',l:'https://moldcell.md/rus/moldcell-money'},
+{g:'Moldcell',t:'Moldcell Visa Card: reduceri la parteneri și 20% la numerele Moldcell',d:'Parteneri: Straus, Cottony, Librarius, Synevo, Yves Rocher, Clinica Sancos și trotinetele DUCK. Procentele și condițiile diferă de la partener la partener.',u:'',l:'https://news.yam.md/ro/story/74400658'},
+{g:'Paynet',t:'Paynet Mastercard: 5% cashback instant la plăți în străinătate',d:'Achiziție min. 200 MDL, max. 100 MDL cashback per achiziție și 500 MDL per campanie, cu cardul fizic sau virtual (Apple Pay, Google Pay). Până la epuizarea bugetului.',u:'2026-12-25',l:'https://paynet.md/ro/news/details/cashback-5-sarbatori-paynet-mastercard'},
+{g:'Paynet',t:'Paynet Mastercard salarial sau social: 10% cashback în fiecare luni',d:'La Linella, Farmacia Familiei și Rompetrol: max. 100 MDL pe lună per partener. La Temu max. 5 EUR pe lună. Banii se întorc pe card în maximum 30 de zile. Se activează pe priceless.com.',u:'2026-12-31',l:'https://paynet.md/ro/news/details/paynet_mastercard_days_cashback'},
+{g:'Paynet',t:'Paynet Mastercard: 50% cashback la Temu',d:'Pentru orice card Paynet Mastercard, în orice zi: comandă min. 5 EUR, max. 50 EUR cashback pe lună, max. 5 tranzacții pe lună. Cardul se înregistrează o dată pe priceless.com.',u:'2026-12-31',l:'https://paynet.md/ro/news/details/50-cashback-temu-paynet-mastercard'},
+{g:'Paynet',t:'Paynet Mastercard: 10% cashback la biletele de avion',d:'Aceeași campanie Mastercard: max. 25 EUR per tranzacție, max. 5 recompense (125 EUR în total), 1 octombrie 2026 – 31 martie 2027.',u:'2027-03-31',l:'https://paynet.md/ro/blog'}];
+var SM=[
+['Kaufland','10–23 dec','2026-12-23','–','https://mooldo.com/ru/catalog/kaufland/2415/katalog-skidok','https://www.kaufland.md'],
+['Metro','catalog 10–23 dec','2026-12-23','–','https://mooldo.com/ru/catalog/metro/2419/katalog-skidok','https://www.metro.md'],
+['Metro','special 10 dec – 6 ian','2027-01-06','–','https://mooldo.com/ru/catalog/metro/2420/specialnyi-skidok','https://www.metro.md'],
+['Linella','3–23 dec','2026-12-23','gama: 1% (min. 100 MDL). Mastercard salarial/social: 10% luni (max. 100 MDL/lună)','https://redu.md/preturi/linella','https://www.linella.md'],
+['Fidesco','3–23 dec','2026-12-23','gama: 1% (min. 100 MDL)','https://redu.md/preturi/fidesco','https://www.fidesco.md'],
+['Family Market','10–23 dec','2026-12-23','–','https://mooldo.com/ru/catalog/family-market/2421/katalog-skidok',''],
+['Maximum','9 dec – 17 ian','2027-01-17','–','https://mooldo.com/ru/catalog/maximum/2422/katalog-skidok',''],
+['Cip Market','9–22 dec','2026-12-22','–','https://mooldo.com/ru/catalog/cip-market/2407/katalog-skidok',''],
+['Nr.1','1–15 dec','2026-12-15','–','https://mooldo.com/ru/catalog/nr1/2329/katalog-skidok','https://nr1.md'],
+['Nr.1','special 8–11 dec','2026-12-11','–','https://mooldo.com/ru/catalog/nr1/2400/specialnoe-predlozenie','https://nr1.md'],
+['Local','3–16 dec','2026-12-16','–','https://mooldo.com/ru/catalog/local-discounter/2362/katalog-skidok',''],
+['Local','cashback, 19 nov – 16 dec','2026-12-16','cashback în magazin (catalog Local)','https://mooldo.com/ru/catalog/local-discounter/2234/cashback-katalog',''],
+['Foxi','3–16 dec','2026-12-16','–','https://redu.md/preturi/foxi',''],
+['Rogob','3–16 dec','2026-12-16','–','https://mooldo.com/ru/catalog/rogob/2370/katalog-skidok','https://www.rogob.md'],
+['Bonus','3–16 dec','2026-12-16','–','https://mooldo.com/ru/catalog/bonus/2369/katalog-skidok',''],
+['Alvi Market','3–16 dec','2026-12-16','–','https://mooldo.com/ru/catalog/alvi-market/2368/katalog-skidok',''],
+['Telemarket','1–13 dec','2026-12-13','–','https://mooldo.com/ru/catalog/telemarket/2328/katalog-skidok',''],
+['Jardi','1–21 dec','2026-12-21','–','https://redu.md/preturi/',''],
+['Nivalli','1 dec – 3 ian','2027-01-03','–','https://mooldo.com/ru/catalog/nivalli/2401/katalog-skidok',''],
+['Mega Alina','2 dec – 8 ian','2027-01-08','–','https://redu.md/preturi/',''],
+['Ocean Fish','1 dec – 8 ian','2027-01-08','–','https://redu.md/preturi/',''],
+['Green Hills','produse reduse, fără dată','','–','https://reduceri.md/company/green-hills','https://www.ghm.md'],
+['Dugheana','–','','gama: 1% (min. 100 MDL)','https://gama.maib.md/category/supermarketuri-produse-alimentare','']];
+var CL=[
+['Shopping MallDova','Reduceri sezoniere la magazinele din mall (de ex. Noaptea reducerilor până la 70%, Colin’s până la 50% în octombrie). Nu am găsit o campanie generală activă pentru decembrie; vezi pagina de oferte.','https://shoppingmalldova.md/en/offers/discounts-of-up-to-50-2/','https://shoppingmalldova.md'],
+['Salamander (MallDova, etaj 2)','Încălțăminte pentru femei cu reduceri de 10–30% în catalogul online, fără dată de expirare.','https://www.salamander.md/ro/Catalog/Category/15?pn=1&sm=1&brand=12&minDP=10&maxDP=30&dept=3','https://www.salamander.md'],
+['Parteneri maib gama · haine și accesorii','Cu gama universal: MY INTIMISSIMI 5%, ENIGMA 5%, OVERLOCK.MD 3%, Donatti 3%, UPIM 2% (plată la POS maib), BLUKIDS 2%. Pe gama premium procentele sunt mai mari. Cashbackul majorat de 5% (Lulu, Hi-Tech, Promstore etc.) a fost 23 noiembrie – 6 decembrie și s-a încheiat.','https://gama.maib.md/category/imbracaminte-incaltaminte-accesorii','https://gama.maib.md/partner/upim']];
+var BL={'Victoriabank':'https://www.victoriabank.md','Comerțbank':'https://comertbank.md','OTP Bank':'https://mobiasbanca.md','FinComBank':'https://fincombank.com','Eximbank':'https://intesasanpaolobank.md','ProCredit Bank':'https://procreditbank.md','EuroCreditBank':'https://www.ecb.md','Moldindconbank':'https://micb.md','maib':'https://www.maib.md'};
+var FU={cap:{d:'9 decembrie 2026',b:27.97,m:30.22},min:{d:'9 dec',b:27.15,m:29.87,s:'TLX Petricani 1 și TLX str. Meșterul Manole 9, Chișinău'},pk:{d:'8 dec',b:27.49,m:30.18,s:'TLX Orhei (minimul din țară)'},hist:[['3 dec','27,67','30,69'],['7 dec','27,81','30,54'],['8 dec','27,89','30,38'],['9 dec','27,97','30,22']]};
+function pcalc(){var l=+$('fl').value,t=$('ft').value;$('fo').innerHTML=l?'La plafonul ANRE: <b>'+f(l*FU.cap[t])+' MDL</b> · la cel mai mic preț raportat, din '+FU.min.d+' ('+f(FU.min[t])+'): <b>'+f(l*FU.min[t])+' MDL</b>':'–'}
+var G=[
+['Rompetrol',27.97,30.22,'bd. Mircea cel Bătrân 25/3|Alba Iulia 77/3|Arborilor 9/3|Burebista 112/1|Burebista 3/1|Calea Ieșilor 75|Calea Ieșilor 4|Calea Moșilor 1|Calea Orheiului 108/1|Calea Orheiului 86|Dr. Tudor Strișcă 6|Ginta Latină 2|Industrială|Ion Creangă 1/1|Ion Pelivan 2/1|Ismail 83|Meșterul Manole|Meșterul Manole 2/1|Mihai Viteazul 10|Miorița 13|Miorița 3/6|Petricani|Petricani 32|Trandafirilor 24/1|Tudor Vladimirescu 25|Tudor Vladimirescu 4|Uzinelor 165/2|Uzinelor 88|Vadul lui Vodă 112|bd. Dacia 54/1|Pan Halippa 9|șos. Muncești 31|șos. Muncești 121',1],
+['Rompetrol',null,null,'Tudor Vladimirescu (fără preț)'],
+['Now Oil',27.97,30.22,'Chișinău 7|Muncești 117|Calea Orheiului 32|Meșterul Manole 14/2|Petricani 32|Milescu-Spătarul 8/4|șos. Muncești 801/1',1],
+['Petrom',27.97,30.22,'bd. Decebal 99/3|Piața Iulius Cezar 1|Alba Iulia 117|Calea Orheiului 112/1|Grădina Botanică 269|N. Milescu Spătarul 11/1|Petricani 13|Pădurii 25|Sarmizegetusa 24|Calea Orheiului 109|Ismail 114/1|Meșterul Manole 3|Uzinelor 104|șos. Balcani 3/3|șos. Hâncești',1],
+['Lukoil',27.97,30.22,'Alba Iulia 73|Albișoara 21|Alecu Russo 16|Alecu Russo 47|Pușkin 58/1|Alexandru Botezatu 10|Calea Moșilor 31|Cojocarilor 2|Grădina Botanică 20|Ion Creangă 88|Lunca Bâcului 26|Mihai Viteazul 15|Mihai Viteazul 20|Studenților 8/1|Tudor Vladimirescu 1/8|Valea Crucii 25|bd. Dacia 87|bd. Decebal 4|Arborilor 17|Calea Basarabiei 34|Deleanu 16|Ismail 116/A|Melestiu 20/2|Vadul lui Vodă 110|șos. Balcani 20|șos. Hâncești 94|șos. Muncești 366|șos. Muncești 793/1',1],
+['Bemol',27.97,30.22,'bd. Dacia 59/1|bd. Renașterii Naționale 11|Calea Ieșilor 83|Mihail Sadoveanu 1A|Calea Basarabiei|Melestiu 24/6|Mihai Viteazul 18/1|șos. Hâncești 146/3|șos. Muncești 801/8',1],
+['Vento',27.94,30.19,'Băcioii Noi 30|Grădina Botanică 4/1|Spicului 1|Calea Ieșilor 77|N. Testemițanu 9/1|Vadul lui Vodă 21/3'],
+['Vento',null,null,'șos. Muncești 97 (fără preț)'],
+['E-GAZ',27.92,30.17,'Albișoara 19'],
+['E-GAZ',null,null,'Meșterul Manole 14/2 (fără preț)|Calea Moșilor 27 (fără preț)|Petricani 1 (fără preț)|Petricani 206 (fără preț)|Uzinelor 8/1 (fără preț)'],
+['Fox Petrol',27.93,30.18,'șos. Muncești 269/1'],
+['Fox Petrol',null,null,'Burebista 118/1 (fără preț)|Calea Basarabiei 16 (fără preț)'],
+['PrimOil',27.87,30.22,'Grădina Botanică 2|Varnița 2/3A|șos. Hâncești 146/3'],
+['Tirex Petrol',27.70,29.95,'Interacces oil Chișinău'],
+['Tirex Petrol',null,null,'Lunca Bâcului 41 (fără preț)|Socoleni 5 (fără preț)|Vadul lui Vodă 31 (fără preț)|bd. Mircea cel Bătrân 13/3 (fără preț)|șos. Muncești 280/1 (fără preț)|șos. Muncești 631/1 (fără preț)'],
+['TLX',27.15,29.87,'Petricani 1|Meșterul Manole 9'],
+['Avante',27.97,30.22,'Arborilor 19|Grenoble 120',1],
+['Pemo',27.93,30.18,'Chișinău'],
+['Altele',null,null,'AUTO-MAR (fără preț)|Basapetrol (fără preț)|DETOIL (fără preț)|EUROFUEL (fără preț)']];
+var NETS=[
+['Rompetrol','rompetrol','Cashback 10% luni cu Mastercard salarial sau social (min. 100 MDL, max. 100 MDL/lună), până la 31 dec. Fill&Go Business pentru firme.','https://www.rompetrol.md'],
+['Now Oil','nowoil','Nu am găsit program de fidelitate sau promoții în Moldova.',''],
+['Petrom','petrom','Nu am găsit program de fidelitate sau promoții în Moldova.',''],
+['Lukoil','lukoil','Aplicația LUKOIL Moldova Card (Android) cu promoții. Cardul de combustibil cu reduceri este doar pentru firme și PFA.','https://lukoil.md/ro'],
+['Bemol','bemol','–',''],['Vento','vento','–',''],['E-GAZ','egaz','–',''],['Fox Petrol','fox','–',''],['PrimOil','primoil','–',''],['Tirex Petrol','tirex','–',''],['TLX','tlx','–',''],['Avante','avante','–',''],['Pemo','','–',''],['Altele','','–','']];
+function ninfo(n){var c=0,b=[],m=[],cp=0;G.forEach(function(g){if(g[0]!=n)return;c+=g[3].split('|').length;if(g[1]!=null)b.push(g[4]?FU.cap.b:g[1]);if(g[2]!=null)m.push(g[4]?FU.cap.m:g[2]);if(g[4])cp=1});var r=function(a){if(!a.length)return '–';var lo=Math.min.apply(null,a),hi=Math.max.apply(null,a);return lo==hi?f(lo):f(lo)+'–'+f(hi)};return{c:c,b:(cp?'≤ ':'')+r(b),m:(cp?'≤ ':'')+r(m)}}
+var FX={d:'8 decembrie 2026',off:{MDL:1,EUR:20.1169,USD:18.5060,RON:3.7613},banks:[
+['Victoriabank',[20.10,20.30],[18.41,18.70],[3.72,3.83]],
+['Comerțbank',[20.10,20.15],[18.40,18.55],[3.71,3.77]],
+['OTP Bank',[20.08,20.29],[18.44,18.69],[3.71,3.78]],
+['FinComBank',[20.07,20.23],[18.50,18.71],[3.71,3.81]],
+['Eximbank',[20.07,20.25],[18.43,18.66],[3.72,3.82]],
+['ProCredit Bank',[20.06,20.30],[18.41,18.70],null],
+['EuroCreditBank',[20.06,20.22],[18.42,18.62],[3.70,3.78]],
+['Moldindconbank',[20.03,20.28],[18.40,18.68],[3.69,3.81]],
+['maib',[20.02,20.28],[18.38,18.68],[3.72,3.82]]]};
+var CI={EUR:1,USD:2,RON:3};
+function best(c,s){var i=CI[c],v=null,n=[];FX.banks.forEach(function(b){var x=b[i]&&b[i][s];if(x==null)return;if(v===null||(s?x<v:x>v)){v=x;n=[b[0]]}else if(x===v)n.push(b[0])});return{v:v,n:n}}
 
-  async function fetchJsonNoCache(url) {
-    const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), AUTO_REFRESH_CONFIG.requestTimeoutMs);
-    const sep = url.includes('?') ? '&' : '?';
-    const freshUrl = `${url}${sep}_ts=${Date.now()}`;
+var LUNI=['ianuarie','februarie','martie','aprilie','mai','iunie','iulie','august','septembrie','octombrie','noiembrie','decembrie'];
+function chk(){var el=$('stale');if(!el)return;var m=String(UPD).match(/(\d+)\s+(\S+)\s+(\d{4})/);if(!m)return;var ix=LUNI.indexOf(m[2]);if(ix<0)return;var d=new Date(+m[3],ix,+m[1]),t=new Date();t.setHours(0,0,0,0);if(d<t){el.style.display='block';el.innerHTML='<b>Unele date pot fi mai vechi decât ziua de azi.</b> Ultimul pachet publicat: '+UPD+'. La fiecare deschidere site-ul descarcă cel mai recent data.json disponibil; sursele externe sunt verificate automat de GitHub Actions, conform programului din proiect. Dacă o sursă nu răspunde, se păstrează ultima valoare validă.'}else{el.style.display='none'}}
+function ageTxt(){if(!window.SNAPT)return '';var m=Math.round((Date.now()-new Date(window.SNAPT))/6e4);return ' (acum '+(m<60?m+' min':Math.round(m/60)+' h')+(m>360?', posibil depășite':'')+')'}
+function nav(){document.body.dataset.t=tab;chk();$('ser').textContent=UPD;$('upd').textContent=UPD+ageTxt();$('nav').innerHTML=T.map(function(t){return '<button data-k="'+t+'" class="'+(t==tab?'on':'')+'" onclick="go(\''+t+'\')">'+t+'</button>'}).join('')}
+function go(t){tab=t;render()}
+function setF(x){flt=x;render()}
 
-    try {
-      const res = await fetch(freshUrl, {
-        method: 'GET',
-        cache: 'no-store',
-        headers: {
-          'Cache-Control': 'no-cache, no-store, must-revalidate',
-          'Pragma': 'no-cache'
-        },
-        signal: controller.signal
-      });
-      if (!res.ok) throw new Error(`HTTP ${res.status} pentru ${url}`);
-      return await res.json();
-    } finally {
-      clearTimeout(timer);
-    }
-  }
+function setSub(x){sub=x;render()}
+function subnav(){return '<div class="row">'+[['Depozite','Depozite'],['Cashback','Cashback și promoții']].map(function(c){return '<button class="chip '+(c[0]==sub?'on':'')+'" onclick="setSub(\''+c[0]+'\')">'+c[1]+'</button>'}).join('')+'</div>'}
+function vmsa(){var rows=VMSA.map(function(r){return '<tr><td>'+L(r[4],r[0])+'</td><td class="w">'+r[1]+'</td><td>'+r[2]+'</td><td>'+f(r[3])+'%</td></tr>'}).join('');return '<div class="card"><h2>Licitații VMS · piața primară</h2><div class="tbl"><table><tr><th>Data</th><th>Tip</th><th>Termen</th><th>Rata</th></tr>'+rows+'</table></div><p class="mu">Ultima licitație pentru fiecare tip și termen. Licitațiile se fac prin participanți autorizați (în principal bănci); persoanele fizice pot subscrie direct prin eVMS, mai sus. Sursa: '+L('https://mf.gov.md/ro/datoria-sectorului-public/pia%C8%9Ba-primar%C4%83-a-vms/licita%C8%9Bii-vms','mf.gov.md')+'.</p></div>'}
+function render(){nav();var h='';var view=tab=='Bănci'?sub:tab=='VMS'?'eVMS':tab=='Magazine'?'Reduceri':tab;
+if(view=='Depozite'){
+h='<div class="card"><h2>Depozite în lei · toate cele 10 bănci</h2><div class="row"><input id="ds" type="number" placeholder="Suma (MDL)" oninput="dcalc()"></div><div class="tbl"><table><tr><th>Bancă · produs</th><th>Condiții</th><th>Dobândă</th><th>Net/an*</th></tr>'+DEP.map(function(d){return '<tr><td class="w">'+L(d[3],d[0])+'</td><td class="w">'+d[1]+'</td><td>'+f(d[2])+'%</td><td class="dv" data-r="'+d[2]+'">–</td></tr>'}).join('')+'</table></div><p class="mu">*După impozit de 6% reținut la sursă, estimare pe un an. Se afișează cea mai bună ofertă în lei pe 12–13 luni a fiecărei bănci, verificată la ultima actualizare (sursa: finmarket.md). Bonusul inclus se aplică de regulă la deschiderea online. Depozitele sunt garantate până la 200.000 MDL per deponent și bancă. Moldcell Money și Paynet nu sunt bănci și nu am găsit depozite la ele.</p></div>'}
+if(view=='eVMS'){var left=days(EVEND);
+h='<div class="card"><h2>Titluri de stat eVMS · sesiunea curentă</h2><p>'+EVP+' <span class="tag '+(left<0?'exp':'')+'">'+(left<0?'încheiată':'încă '+left+' zile')+'</span></p><div class="row"><input id="es" type="number" placeholder="Suma investită (MDL)" oninput="ecalc()"></div><div class="tbl"><table><tr><th>Termen</th><th>Dobândă/an</th><th>Dobândă brută/an</th></tr>'+EV.map(function(r){return '<tr><td>'+r[0]+(r[0]>1?' ani':' an')+'</td><td>'+f(r[1])+'%</td><td class="ev" data-r="'+r[1]+'">–</td></tr>'}).join('')+'</table></div><p class="mu">Obligațiuni cu valoarea nominală de 100 lei; dobânda se plătește la fiecare 6 luni. Din mai 2026 există și subscriere continuă 24/7, cu dobânda actualizată la 14 zile. Verifică regimul fiscal pe mf.gov.md. '+L('https://evms.md','evms.md')+'</p></div>'}
+if(view=='Cashback'){
+var ch=['Toate','maib','MICB','Eximbank','Moldcell','Paynet','Mastercard'];
+h='<div class="row">'+ch.map(function(c){return '<button class="chip '+(c==flt?'on':'')+'" onclick="setF(\''+c+'\')">'+c+'</button>'}).join('')+'</div><div class="card"><h2>Cashback pentru cardurile tale</h2><p class="mu">Cardurile salariale și sociale nu au oferte proprii în sursele găsite: contează banca emitentă și rețeaua cardului (Mastercard sau Visa). Ofertele Mastercard se aplică doar dacă cardul tău este Mastercard. Moldcell Money și Paynet nu sunt bănci, dar emit carduri Visa (Moldcell) și Mastercard (Paynet).</p>';
+var A=CB.filter(function(o){return (flt=='Toate'||o.g==flt)&&(!o.u||days(o.u)>=0)}).sort(function(a,b){return (a.u||'0')<(b.u||'0')?-1:1});
+h+=A.map(function(o){var d=o.u?days(o.u):null;return '<div class="item"><span class="tag">'+o.g+'</span><b>'+o.t+'</b><br><span class="mu">'+o.d+'</span><br><span class="mu '+(d!==null&&d<=7?'exp':'')+'">'+(o.u?'până la '+o.u+' ('+(d==0?'ultima zi':d+' zile')+')':'permanent, verifică condițiile')+'</span> · '+L(o.l,'sursă')+'</div>'}).join('')+'</div>'}
+if(view=='Reduceri'){
+var R=SM.filter(function(s){return !s[2]||days(s[2])>=0}).sort(function(a,b){return (a[2]||'9')<(b[2]||'9')?-1:1});
+h='<div class="card"><h2>Supermarketuri alimentare</h2><div class="tbl"><table><tr><th>Magazin</th><th>Catalog</th><th>Cardul tău</th></tr>'+R.map(function(s){var d=s[2]?days(s[2]):null,end=d!==null&&d<0;return '<tr style="'+(end?'opacity:.5':'')+'"><td>'+(s[5]?L(s[5],s[0]):s[0])+'</td><td>'+s[1]+' · '+L(s[4],'catalog')+(end?' <span class="tag exp">încheiat</span>':'')+'</td><td>'+s[3]+'</td></tr>'}).join('')+'</table></div><p class="mu">Numele magazinului duce la site-ul oficial (acolo unde l-am putut confirma), iar „catalog” la oferta curentă. Cataloagele expirate sunt ascunse. Prețurile se compară pe mooldo.com, redu.md, croco.md și reduceri.md. Cashbackul maib gama se acordă la plăți de min. 100 MDL și doar pentru gama universal sau premium. Cataloage verificate pe 10 decembrie 2026.</p></div>';
+h+='<div class="card"><h2>Mall-uri, haine și încălțăminte</h2>'+CL.map(function(c){return '<div class="item"><b>'+c[0]+'</b><br><span class="mu">'+c[1]+'</span><br>'+L(c[2],'sursă')+' · '+L(c[3],'site')+'</div>'}).join('')+'<p class="mu">Nu am găsit date verificabile pentru LC Waikiki, Jumbo sau alte lanțuri de haine din Moldova.</p></div>'}
+if(view=='Carburanți'){
+h='<div class="grid"><div class="card"><div class="mu">Plafon ANRE · benzină standard 95</div><div class="big">'+f(FU.cap.b)+' MDL/l</div><div class="mu">valabil '+FU.cap.d+'</div>'+(FU.next?'<div class="mu"><b>mâine ('+FU.next.d+'): '+f(FU.next.b)+'</b></div>':'')+'</div><div class="card"><div class="mu">Plafon ANRE · motorină standard</div><div class="big">'+f(FU.cap.m)+' MDL/l</div><div class="mu">valabil '+FU.cap.d+'</div>'+(FU.next?'<div class="mu"><b>mâine ('+FU.next.d+'): '+f(FU.next.m)+'</b></div>':'')+'</div></div>';
+h+='<div class="card"><h2>Calculator plin</h2><div class="row"><input id="fl" type="number" placeholder="Litri" oninput="pcalc()"><select id="ft" onchange="pcalc()"><option value="b">Benzină 95</option><option value="m">Motorină</option></select></div><div id="fo">–</div></div>';
+h+='<div class="card"><h2>Cele mai mici prețuri raportate la stații</h2><div class="tbl"><table><tr><th>Sursă</th><th>Benzină</th><th>Motorină</th><th>Stația</th></tr><tr><td>'+L('https://petromap.eu/country/md/chisinau','Petromap')+' · '+FU.min.d+'</td><td>'+f(FU.min.b)+'</td><td>'+f(FU.min.m)+'</td><td class="w">'+FU.min.s+'</td></tr><tr><td>'+'Media Chișinău · '+FU.pk.d+'</td><td>'+f(FU.pk.b)+'</td><td>'+f(FU.pk.m)+'</td><td class="w">'+FU.pk.s+'</td></tr></table></div><p class="mu">Prețurile sunt în MDL pe litru. Stațiile pot vinde sub plafon, dar nu peste el. Sursa: Petromap, date din '+FU.min.d+'. Prețuri live: '+L('https://www.peco.md/index.php','peco.md')+' · '+L('https://petromap.eu/country/md/chisinau','Petromap Chișinău')+'.</p></div>';
+h+='<div class="card"><h2>Plafonul ANRE în ultimele zile</h2><div class="tbl"><table><tr><th>Data</th><th>Benzină 95</th><th>Motorină</th></tr>'+FU.hist.map(function(r){return '<tr><td>'+r[0]+'</td><td>'+r[1]+'</td><td>'+r[2]+'</td></tr>'}).join('')+'</table></div><p class="mu">Cele mai mari prețuri din 2026 au fost pe 29 septembrie: motorină 36,84 și benzină 34,35 lei/l. ANRE calculează zilnic prețurile maxime din cotațiile Platts, cursul mediu MDL/USD din ultimele 14 zile, marjă, accize și TVA. '+L('https://anre.md','anre.md')+' · '+L('https://bani.md/soferii-cu-masini-pe-benzina-platesc-din-nou-mai-mult-la-diesel-plinul-se-ieftineste/','sursă 9 dec')+' · '+L('https://tv8.md/2026/12/08/motorina-tot-mai-ieftina-in-moldova-cat-vor-costa-carburantii-pe-9-decembrie-2026/314040','TV8')+'</p></div>';
+h+='<div class="card"><h2>Rețele de stații în Chișinău · '+UPD+'</h2><div class="tbl"><table><tr><th>Rețea</th><th>Stații</th><th>Benzină 95</th><th>Motorină</th><th>Promoții și cashback</th></tr>'+NETS.map(function(n){var i=ninfo(n[0]);return '<tr><td><b>'+(n[3]?L(n[3],n[0]):n[0])+'</b></td><td>'+i.c+'</td><td>'+i.b+'</td><td>'+i.m+'</td><td class="w">'+n[2]+'</td></tr>'}).join('')+'</table></div><p class="mu">Prețuri raportate de Petromap pe '+(FU.sd||UPD)+'. Semnul „≤” marchează stațiile pentru care prețul de azi nu e încă raportat: nu pot depăși plafonul ANRE (benzină '+f(FU.cap.b)+', motorină '+f(FU.cap.m)+'). Semnul „–” înseamnă că prețul nu e raportat. Mai ieftine sunt TLX, Interacces oil (Tirex), PrimOil (benzină), E-GAZ, Fox, Pemo și Vento. Total: 128 de stații pe 12 mărci, după Petromap; unele stații nu au prețul raportat. Promoțiile din România (de ex. Club Lukoil sau reduceri Petrom) nu se aplică în Moldova. '+L('https://petromap.eu/country/md/chisinau','Petromap Chișinău')+'</p></div>';
+h+='<div class="card"><h2>Toate stațiile din Chișinău</h2>'+NETS.map(function(n){var i=ninfo(n[0]),rows='';G.forEach(function(g){if(g[0]!=n[0])return;g[3].split('|').forEach(function(a){rows+='<tr><td class="w">'+a+'</td><td>'+(g[1]!=null?(g[4]?'≤ '+f(FU.cap.b):f(g[1])):'–')+'</td><td>'+(g[2]!=null?(g[4]?'≤ '+f(FU.cap.m):f(g[2])):'–')+'</td></tr>'})});return '<details><summary><b>'+n[0]+'</b> · '+i.c+' stații</summary><div class="tbl"><table><tr><th>Adresă</th><th>Benzină</th><th>Motorină</th></tr>'+rows+'</table></div>'+(n[1]?'<p class="mu">'+L('https://petromap.eu/country/md/network/md_'+n[1]+'?city=chisinau','Stațiile '+n[0]+' pe Petromap')+'</p>':'')+'</details>'}).join('')+'</div>';
+h+='<div class="card"><h2>Pentru cardurile tale</h2><p class="mu">Cu Mastercard salarial sau social primești 10% cashback luni la Rompetrol (min. 100 MDL, plată prin Apple Pay sau Google Pay, max. 100 MDL pe lună). Cu maib gama universal poți alege categoria „Stații PECO” pentru cashback garantat de 1–10% (max. 2.000 MDL/lună); nu se cumulează cu cashbackul de partener. Prețurile live: '+L('https://www.peco.md/index.php','peco.md')+', aplicația Peco Moldova.</p></div>'}
+if(view=='Valută'){
+var cs=['EUR','USD','RON'];
+h='<div class="card"><h2>Convertor</h2><div class="row"><input id="amt" type="number" placeholder="Suma" oninput="conv()"><select id="fr" onchange="conv()"><option>EUR</option><option>USD</option><option>RON</option><option>MDL</option></select><select id="to" onchange="conv()"><option>MDL</option><option>EUR</option><option>USD</option><option>RON</option></select></div><div class="big" id="out">–</div><p class="mu" id="inf"></p></div>';
+h+='<div class="grid">'+cs.map(function(c){var b=best(c,0),s=best(c,1);return '<div class="card"><h2>'+c+'</h2><div class="mu">Vinzi '+c+' (cel mai mare curs de cumpărare)</div><div class="big">'+f(b.v)+'</div><div class="mu">'+b.n.join(', ')+'</div><div class="mu" style="margin-top:8px">Cumperi '+c+' (cel mai mic curs de vânzare)</div><div class="big">'+f(s.v)+'</div><div class="mu">'+s.n.join(', ')+'</div></div>'}).join('')+'</div>';
+h+='<div class="card"><h2>Cursuri la bănci · '+FX.d+'</h2><div class="tbl"><table><tr><th rowspan="2">Bancă</th><th colspan="2">EUR</th><th colspan="2">USD</th><th colspan="2">RON</th></tr><tr><th>Cump.</th><th>Vând.</th><th>Cump.</th><th>Vând.</th><th>Cump.</th><th>Vând.</th></tr><tr><td><b><a href="https://bnm.md" target="_blank" rel="noopener">BNM oficial</a></b></td><td colspan="2">'+f(FX.off.EUR,4)+'</td><td colspan="2">'+f(FX.off.USD,4)+'</td><td colspan="2">'+f(FX.off.RON,4)+'</td></tr>';
+FX.banks.forEach(function(b){h+='<tr><td>'+(BL[b[0]]?L(BL[b[0]],b[0]):b[0])+'</td>';cs.forEach(function(c){var r=b[CI[c]];[0,1].forEach(function(s){var x=r&&r[s];h+='<td class="'+(x!=null&&x===best(c,s).v?'bst':'')+'">'+(x==null?'–':f(x))+'</td>'})});h+='</tr>'});
+h+='</table></div><p class="mu">Cursuri de ghișeu (numerar), din '+L('https://bancamea.md/curs-valutar/','bancamea.md')+'. „Cump.” = banca cumpără valuta de la tine, „Vând.” = banca ți-o vinde. Cele mai avantajoase valori sunt colorate. În aplicații sau online cursurile pot diferi, iar FinComBank poate reține un comision de 0,1% la cumpărarea valutei. Energbank, EuroCreditBank (nepublicată azi), Moldcell Money și Paynet nu sunt incluse în sursă (nu am găsit cursuri de ghișeu la ele).</p></div>'}
+if(tab=='Bănci')h=subnav()+h;if(tab=='VMS')h+=vmsa();$('v').innerHTML=h;
+if(tab=='Valută')conv()}
 
-  function isValidPayload(payload) {
-    return payload && typeof payload === 'object' && !Array.isArray(payload) && Object.keys(payload).length > 0;
-  }
-
-  function mergeData(baseData, liveData) {
-    if (!isValidPayload(liveData)) return baseData;
-    const merged = { ...baseData };
-    for (const [key, value] of Object.entries(liveData)) {
-      const hasContent =
-        (Array.isArray(value) && value.length > 0) ||
-        (value && typeof value === 'object' && !Array.isArray(value) && Object.keys(value).length > 0) ||
-        (typeof value === 'string' && value.trim() !== '') ||
-        typeof value === 'number' ||
-        typeof value === 'boolean';
-      if (hasContent) merged[key] = value;
-    }
-    return merged;
-  }
-
-  function escapeHtml(str) {
-    return String(str)
-      .replaceAll('&', '&amp;')
-      .replaceAll('<', '&lt;')
-      .replaceAll('>', '&gt;')
-      .replaceAll('"', '&quot;')
-      .replaceAll("'", '&#39;');
-  }
-
-  function renderSection(container, value) {
-    if (Array.isArray(value)) {
-      container.innerHTML = value.map(item => {
-        if (item && typeof item === 'object') {
-          const title = escapeHtml(item.title || item.name || item.label || '');
-          const body = escapeHtml(item.description || item.summary || item.value || item.text || '');
-          const link = item.url || item.link || '';
-          const titleHtml = link
-            ? `<a href="${escapeHtml(link)}" target="_blank" rel="noopener noreferrer">${title}</a>`
-            : title;
-          return `<article class="auto-item"><h4>${titleHtml}</h4>${body ? `<p>${body}</p>` : ''}</article>`;
-        }
-        return `<div class="auto-item">${escapeHtml(item)}</div>`;
-      }).join('');
-      return;
-    }
-
-    if (value && typeof value === 'object') {
-      container.innerHTML = Object.entries(value)
-        .map(([k, v]) => `<div class="auto-kv"><strong>${escapeHtml(k)}:</strong> <span>${escapeHtml(typeof v === 'object' ? JSON.stringify(v) : v)}</span></div>`)
-        .join('');
-      return;
-    }
-
-    container.textContent = value ?? '';
-  }
-
-  function ensureDynamicContainers(data) {
-    const root = document.getElementById('auto-sections-root');
-    if (!root) return;
-
-    Object.keys(data).forEach(key => {
-      if (AUTO_REFRESH_CONFIG.ignoredKeys.includes(key)) return;
-      const selector = `[data-section="${CSS.escape(key)}"]`;
-      if (document.querySelector(selector)) return;
-
-      const section = document.createElement('section');
-      section.className = 'section-block';
-      const heading = document.createElement('h2');
-      heading.textContent = key.replaceAll('_', ' ');
-      const body = document.createElement('div');
-      body.setAttribute('data-section', key);
-      section.append(heading, body);
-      root.appendChild(section);
-    });
-  }
-
-  function renderAllSections(data) {
-    ensureDynamicContainers(data);
-
-    document.querySelectorAll('[data-section]').forEach(el => {
-      const key = el.getAttribute('data-section');
-      if (key && Object.prototype.hasOwnProperty.call(data, key)) {
-        renderSection(el, data[key]);
-      }
-    });
-
-    if (typeof window.renderApp === 'function') {
-      window.renderApp(data);
-    }
-
-    const stampEl = document.querySelector('[data-last-updated]');
-    if (stampEl) {
-      const rawDate = data.updated_at || data.last_updated || new Date().toISOString();
-      const parsed = new Date(rawDate);
-      stampEl.textContent = Number.isNaN(parsed.getTime())
-        ? String(rawDate)
-        : parsed.toLocaleString('ro-MD');
-    }
-  }
-
-  let refreshInFlight = false;
-
-  async function syncProjectData() {
-    if (refreshInFlight) return;
-    refreshInFlight = true;
-
-    try {
-      const cachedRaw = localStorage.getItem('project_data_cache_v1');
-      if (cachedRaw) {
-        try {
-          renderAllSections(JSON.parse(cachedRaw));
-        } catch (_) {}
-      }
-
-      const baseData = await fetchJsonNoCache(AUTO_REFRESH_CONFIG.dataUrl);
-      let finalData = isValidPayload(baseData) ? baseData : {};
-
-      if (AUTO_REFRESH_CONFIG.liveEndpoint) {
-        try {
-          const liveData = await fetchJsonNoCache(AUTO_REFRESH_CONFIG.liveEndpoint);
-          finalData = mergeData(finalData, liveData);
-        } catch (err) {
-          console.warn('Sursa live indisponibilă, se păstrează data.json:', err);
-        }
-      }
-
-      if (isValidPayload(finalData)) {
-        localStorage.setItem('project_data_cache_v1', JSON.stringify(finalData));
-        renderAllSections(finalData);
-      }
-    } catch (err) {
-      console.error('Eroare la actualizarea datelor:', err);
-    } finally {
-      refreshInFlight = false;
-    }
-  }
-
-  document.addEventListener('DOMContentLoaded', syncProjectData);
-  window.addEventListener('pageshow', event => {
-    if (event.persisted) syncProjectData();
-  });
-  document.addEventListener('visibilitychange', () => {
-    if (document.visibilityState === 'visible') syncProjectData();
-  });
-  setInterval(syncProjectData, AUTO_REFRESH_CONFIG.refreshIntervalMs);
-  </script>
+function dcalc(){var a=+$('ds').value;document.querySelectorAll('.dv').forEach(function(td){td.textContent=a?f(a*td.dataset.r/100*0.94)+' MDL':'–'})}
+function ecalc(){var a=+$('es').value;document.querySelectorAll('.ev').forEach(function(td){td.textContent=a?f(a*td.dataset.r/100)+' MDL':'–'})}
+function conv(){var a=+$('amt').value,F=$('fr').value,Tt=$('to').value,o=$('out'),i=$('inf');
+if(!a||F==Tt){o.textContent='–';i.textContent=F==Tt&&a?'Alege monede diferite.':'';return}
+var res,info;
+if(F=='MDL'){var r=best(Tt,1);res=a/r.v;info='Cumperi '+Tt+' la '+f(r.v)+' ('+r.n.join(', ')+')'}
+else if(Tt=='MDL'){var r=best(F,0);res=a*r.v;info='Vinzi '+F+' la '+f(r.v)+' ('+r.n.join(', ')+')'}
+else{var r1=best(F,0),r2=best(Tt,1);res=a*r1.v/r2.v;info='Vinzi '+F+' la '+f(r1.v)+' ('+r1.n.join(', ')+'), apoi cumperi '+Tt+' la '+f(r2.v)+' ('+r2.n.join(', ')+')'}
+var off=a*FX.off[F]/FX.off[Tt];
+o.textContent=f(res)+' '+Tt;
+i.textContent='Cel mai bun curs de bancă: '+info+'. La cursul oficial BNM ai primi '+f(off)+' '+Tt+'.'}
+function art(){var o='';for(var k=0;k<20;k++){var d='';for(var i=0;i<=360;i+=2){var t=i*Math.PI/180,r=58+k*1.1+17*Math.sin(7*t+k*.3);d+=(i?'L':'M')+(130+r*Math.cos(t)).toFixed(1)+' '+(130+r*Math.sin(t)).toFixed(1)}o+='<path pathLength="1" style="--i:'+k+'" d="'+d+'Z"/>'}$('ro').innerHTML='<svg viewBox="0 0 260 260">'+o+'</svg>';var w='';for(var j=0;j<9;j++){var e='';for(var x=0;x<=600;x+=6){e+=(x?'L':'M')+x+' '+(8+j*7+4*Math.sin(x/17+j*.6)).toFixed(1)}w+='<path d="'+e+'"/>'}$('wv').innerHTML='<svg viewBox="0 0 600 76" preserveAspectRatio="none">'+w+'</svg>'}
+var EMB={"UPD":"15 decembrie 2026, 14:00","EVP":"14–28 decembrie 2026","FU":{"cap":{"d":"15 decembrie 2026","b":28.21,"m":29.31},"min":{"d":"14 dec","b":27.65,"m":29.23,"s":"TLX Petricani 1 și TLX str. Meșterul Manole 9, Chișinău"},"pk":{"d":"14 dec","b":28.18,"m":29.6,"s":"media stațiilor din Chișinău cu preț raportat"},"hist":[["3 dec","27,67","30,69"],["7 dec","27,81","30,54"],["8 dec","27,89","30,38"],["9 dec","27,97","30,22"],["10 dec","28,05","30,08"],["11 dec","28,14","29,88"],["12 dec","28,20","29,61"],["15 dec","28,21","29,31"]],"sd":"14 decembrie 2026","next":null},"FX":{"d":"14 decembrie 2026 (curs oficial BNM: 15 decembrie)","off":{"MDL":1,"EUR":20.1681,"USD":18.754,"RON":3.7708},"banks":[["Victoriabank",[20,20.29],[18.48,18.83],[3.72,3.83]],["Comerțbank",[20.11,20.19],[18.57,18.62],[3.73,3.79]],["OTP Bank",[20.03,20.3],[18.55,18.83],[3.72,3.79]],["FinComBank",[20.05,20.25],[18.55,18.79],[3.71,3.81]],["Eximbank",[20.1,20.3],[18.56,18.84],[3.72,3.82]],["ProCredit Bank",[20.03,20.3],[18.5,18.83],null],["Moldindconbank",[20.02,20.3],[18.47,18.82],[3.71,3.82]],["maib",[20,20.3],[18.45,18.83],[3.72,3.82]]]},"DEP":[["EuroCreditBank · Depozit Sigur","13 luni, fix, min. 1.000 MDL, bonus inclus",10,"https://www.ecb.md/depozit-select/"],["Comerțbank · GOTIC","12 luni, min. 1.000 MDL, bonus inclus",9.35,"https://comertbank.md/services/physical_person/deposits/?id=1"],["FinComBank · Stabil+ Fix","13 luni, min. 1.000 MDL, bonus inclus",9,"https://fincombank.com/ro/deposit-stabil-fix"],["Energbank · ENERGO-Fix (online)","12 luni, fix, min. 1.000 MDL",9,"https://www.energbank.com/ro/page/depozite"],["Moldindconbank · Maestro","12 luni, fix, cu capitalizare, min. 1.000 MDL",8.5,"https://micb.md/deposits/maestro/"],["Victoriabank · Alături VB","12 luni, min. 5.000 MDL, bonus inclus",8.5,"https://www.victoriabank.md/depozite/alaturi-vb"],["maib · Classic","12 luni, min. 1.000 MDL, bonus inclus",8,"https://www.maib.md/ro/persoane-fizice/depozite"],["Intesa Sanpaolo Bank (ex-Eximbank) · Classico Fix","12 luni, fix, min. 1.000 MDL",8,"https://intesasanpaolobank.md/ro/deposit/depozitul-classico-fix"],["ProCredit Bank · ProClassic","12 luni, min. 20.000 MDL, bonus inclus",5.25,"https://procreditbank.md/ro/proclassic"],["OTP Bank (Mobiasbanca) · SMART","13 luni, rată mixtă, min. 5.000 MDL, bonus inclus",5,"https://mobiasbanca.md/individuals-deposits"]],"EV":[[1,9.05],[2,9.1],[3,9.15],[4,9.2]],"EVEND":"2026-12-28","CB":[{"g":"maib","t":"gama universal: cashback garantat 1–10%, doar în 3 categorii alese lunar","d":"Din 10 iulie 2025, cashbackul garantat de 0,5% la toate plățile a fost înlocuit. Acum alegi în maibank exact 3 categorii pe lună (nu aceeași categorie două luni la rând) și primești 1–10% la plăți de min. 100 MDL din acele categorii, max. 2.000 MDL/lună. Fără categorii alese, nu primești cashback garantat. Nu se acordă la numerar, schimb valutar, transferuri, utilități, taxe, asigurări și pariuri. Categorii posibile: supermarketuri și produse alimentare, îmbrăcăminte și încălțăminte, restaurante, stații PECO, sănătate etc. La creditul gama universal, cashbackul poate rambursa datoria, cu perioadă de grație până la 60 de zile.","u":"","l":"https://gama.maib.md/storage/instructiuni/anexa-1-Instructiunea-cashback-din-17.07.25.pdf"},{"g":"maib","t":"gama universal: cashback de la parteneri, 1–15% (variază)","d":"La plăți de min. 100 MDL la comercianții din lista gama (Linella și Fidesco 1%, UPIM 2%, ENIGMA 5% etc.). Nu se cumulează cu cashbackul garantat pentru aceeași tranzacție: la un partener primești doar procentul partenerului. Procentele diferă între gama universal și gama premium. Lista actuală este pe gama.maib.md și în maibank.","u":"","l":"https://gama.maib.md/all-categories"},{"g":"maib","t":"maib liber: rate 0% până la 12 luni la parteneri","d":"Cardul nu dă cashback: plătești în rate egale, fără dobândă și comisioane, la peste 6.000 de puncte comerciale partenere (lista pe libercard.md). Campaniile cu vouchere din 2026 s-au încheiat.","u":"","l":"https://libercard.md/all-categories"},{"g":"maib","t":"Mastercard maib: 10% cashback la plățile prin EVO","d":"Plata serviciilor publice cu card Mastercard tokenizat în portofel digital. Max. 80 MDL per tranzacție, max. 5 cashback-uri pe lună per card.","u":"2026-12-31","l":"https://www.maib.md/en/promotii-maib/cashback-pentru-platile-prin-evo-in-continuare-cu-maib-si-mastercard"},{"g":"MICB","t":"Carduri Premium Mastercard MICB: 10% la cumpărături online în weekend","d":"Doar pentru Platinum, Platinum Pudra și World Elite. Activezi Mastercard Days, tranzacție min. 300 MDL cu Apple Pay sau Google Pay, max. 500 MDL/lună.","u":"2026-12-31","l":"https://micb.md/en/promotions/ai-10-cashback-pentru-toate-cumparaturile-online-achitate-in-weekend-cu-cardurile-premium-mastercard-de-la-moldindconbank/"},{"g":"Eximbank","t":"Nicio campanie proprie de cashback găsită","d":"Pentru cardurile Eximbank (acum Intesa Sanpaolo Bank) nu am găsit cashback sau campanii active. Dacă cardul tău este Mastercard, se aplică ofertele din categoria Mastercard.","u":"","l":"https://intesasanpaolobank.md"},{"g":"Mastercard","t":"Zilele Mastercard · pachet Salarial și Social: 10% cashback în fiecare luni","d":"Pentru cardurile Mastercard salariale și sociale, la Linella, Farmacia Familiei, Rompetrol și Temu. Cumpărături de min. 100 MDL plătite prin portofel digital (Apple Pay, Google Pay), max. 100 MDL cashback per card, per partener, pe lună. Pachetul Premium dă 10% la cumpărături online în weekend (vezi MICB).","u":"2026-12-31","l":"https://diez.md/2026/05/12/zilele-mastercard-cashback-de-10-la-cumparaturi-in-zilele-de-luni-si-in-weekend/"},{"g":"Mastercard","t":"10% cashback la biletele de avion","d":"Înregistrezi cardul pe priceless.com/avia. Achiziție min. 150 EUR, max. 25 EUR cashback per tranzacție, max. 5 recompense.","u":"2027-03-31","l":"https://tv8.md/2026/10/08/calatoreste-mai-avantajos-cu-mastercard-achita-biletele-de-avion-si-primeste-10-cashback-p/310425"},{"g":"Moldcell","t":"Moldcell Visa Card: 300 MDL cashback garantat lunar","d":"Plătești min. 3.000 MDL într-o lună (POS sau online) și primești 300 MDL la începutul lunii următoare. Cardul Visa este virtual, în aplicația moldcell money, și poate fi deschis de oricine, indiferent de operator. Poate fi folosit cu Apple Pay și Google Pay.","u":"2026-12-31","l":"https://moldcell.md/rus/300-lei-keshbek-visa"},{"g":"Moldcell","t":"Moldcell Visa Card: reducere 10% la Zolușca, Casa Curată și Casa Beauty","d":"Valabilă pentru plățile cu Moldcell Visa Card, conform regulamentului campaniei.","u":"2027-01-31","l":"https://moldcell.md/rus/moldcell-money/visa-card"},{"g":"Moldcell","t":"Moldcell Visa Card: bonus de bun venit de 200 MDL","d":"Pentru utilizatorii noi, în perioada 18 septembrie – 31 decembrie 2026. Condițiile exacte sunt în regulamentul campaniei.","u":"2026-12-31","l":"https://moldcell.md/rus/moldcell-money"},{"g":"Moldcell","t":"Moldcell Visa Card: reduceri la parteneri și 20% la numerele Moldcell","d":"Parteneri: Straus, Cottony, Librarius, Synevo, Yves Rocher, Clinica Sancos și trotinetele DUCK. Procentele și condițiile diferă de la partener la partener.","u":"","l":"https://news.yam.md/ro/story/74400658"},{"g":"Paynet","t":"Paynet Mastercard: 5% cashback instant la plăți în străinătate","d":"Achiziție min. 200 MDL, max. 100 MDL cashback per achiziție și 500 MDL per campanie, cu cardul fizic sau virtual (Apple Pay, Google Pay). Până la epuizarea bugetului.","u":"2026-12-25","l":"https://paynet.md/ro/news/details/cashback-5-sarbatori-paynet-mastercard"},{"g":"Paynet","t":"Paynet Mastercard salarial sau social: 10% cashback în fiecare luni","d":"La Linella, Farmacia Familiei și Rompetrol: max. 100 MDL pe lună per partener. La Temu max. 5 EUR pe lună. Banii se întorc pe card în maximum 30 de zile. Se activează pe priceless.com.","u":"2026-12-31","l":"https://paynet.md/ro/news/details/paynet_mastercard_days_cashback"},{"g":"Paynet","t":"Paynet Mastercard: 50% cashback la Temu","d":"Pentru orice card Paynet Mastercard, în orice zi: comandă min. 5 EUR, max. 50 EUR cashback pe lună, max. 5 tranzacții pe lună. Cardul se înregistrează o dată pe priceless.com.","u":"2026-12-31","l":"https://paynet.md/ro/news/details/50-cashback-temu-paynet-mastercard"},{"g":"Paynet","t":"Paynet Mastercard: 10% cashback la biletele de avion","d":"Aceeași campanie Mastercard: max. 25 EUR per tranzacție, max. 5 recompense (125 EUR în total), 1 octombrie 2026 – 31 martie 2027.","u":"2027-03-31","l":"https://paynet.md/ro/blog"},{"g":"MICB","t":"Visa MICB la Local: 1% cashback garantat și premii de 1.000 sau 20.000 MDL","d":"Condiții: minimum 5 cumpărături pe lună de minimum 200 MDL la Local, cu aplicația My Local scanată înainte de plată și plata cu cardul Visa Moldindconbank. Premiile se acordă prin tragere la sorți.","u":"2027-01-31","l":"https://protv.md/articol-comercial/cumpara-la-local-plateste-cu-visa-de-la-moldindconbank-si-poti-castiga-premii-banesti---2768921.html"},{"g":"MICB","t":"Mastercard MICB: 10% reducere la biletele pentru Retro Night Party (Arena Chișinău)","d":"Pentru deținătorii de carduri Mastercard de la Moldindconbank.","u":"2026-12-20","l":"https://micb.md/"},{"g":"MICB","t":"Mastercard MICB: concurs cu premiu de 10.000 MDL","d":"Plătești cu cardul Mastercard Moldindconbank și participi la concurs. Este concurs, nu cashback garantat.","u":"2026-12-31","l":"https://micb.md/"}],"SM":[["Linella","3–23 dec","2026-12-23","gama: 1% (min. 100 MDL). Mastercard salarial/social: 10% luni (max. 100 MDL/lună)","https://mooldo.com/ru/catalog/linella/2363/katalog-skidok","https://www.linella.md"],["Fidesco","3–23 dec","2026-12-23","gama: 1% (min. 100 MDL)","https://mooldo.com/ru/catalog/fidesco/2373/katalog-skidok","https://www.fidesco.md"],["Kaufland","10–23 dec","2026-12-23","–","https://mooldo.com/ru/catalog/kaufland/2415/katalog-skidok","https://www.kaufland.md"],["Kaufland","10–16 dec","2026-12-16","–","https://mooldo.com/ru/catalog/kaufland/2423/katalog-skidok","https://www.kaufland.md"],["Metro","catalog 10–23 dec","2026-12-23","–","https://mooldo.com/ru/catalog/metro/2419/katalog-skidok","https://www.metro.md"],["Metro","special 10 dec – 6 ian","2027-01-06","–","https://mooldo.com/ru/catalog/metro/2420/specialnyi-skidok","https://www.metro.md"],["Metro","ofertă weekend 10–13 dec","2026-12-13","–","https://mooldo.com/ru/catalog/metro/2417/predlozenie-na-vyxodnye","https://www.metro.md"],["Nr.1","1–15 dec","2026-12-15","–","https://mooldo.com/ru/catalog/nr1/2329/katalog-skidok","https://nr1.md"],["Cip Market","9–22 dec","2026-12-22","–","https://mooldo.com/ru/catalog/cip-market/2407/katalog-skidok",""],["Cip Market","2–15 dec","2026-12-15","–","https://mooldo.com/ru/catalog/cip-market/2334/katalog-skidok",""],["Local","oferte curente 10–16 dec","2026-12-16","–","https://mooldo.com/ru/catalog/local-discounter/2430/tekushhie-predlozeniya",""],["Local","catalog 3–16 dec","2026-12-16","–","https://mooldo.com/ru/catalog/local-discounter/2362/katalog-skidok",""],["Local","cashback, 19 nov – 16 dec","2026-12-16","cashback în magazin (catalog Local)","https://mooldo.com/ru/catalog/local-discounter/2234/cashback-katalog",""],["Bonus","3–16 dec","2026-12-16","–","https://mooldo.com/ru/catalog/bonus/2369/katalog-skidok",""],["Rogob","3–16 dec","2026-12-16","–","https://mooldo.com/ru/catalog/rogob/2370/katalog-skidok","https://www.rogob.md"],["Alvi Market","3–16 dec","2026-12-16","–","https://mooldo.com/ru/catalog/alvi-market/2368/katalog-skidok",""],["Family Market","10–23 dec","2026-12-23","–","https://mooldo.com/ru/catalog/family-market/2421/katalog-skidok",""],["Maximum","9 dec – 17 ian","2027-01-17","–","https://mooldo.com/ru/catalog/maximum/2422/katalog-skidok",""],["Jardi","1–21 dec","2026-12-21","–","https://mooldo.com/ru/catalog/jardi/2353/katalog-skidok",""],["Slavena","special 11–13 dec","2026-12-13","–","https://mooldo.com/ru/catalog/slavena/2433/specialnoe-predlozenie",""],["Slavena","catalog 2–22 dec","2026-12-22","–","https://mooldo.com/ru/catalog/slavena/2346/katalog-skidok",""],["Primul","1–31 dec","2026-12-31","–","https://mooldo.com/ru/catalog/primul-discounter/2348/tekushhie-predlozeniya",""],["Telemarket","1–13 dec","2026-12-13","–","https://mooldo.com/ru/catalog/telemarket/2328/katalog-skidok",""],["Telemarket","14–31 dec (începe pe 14 dec)","2026-12-31","–","https://mooldo.com/ru/catalog/telemarket/2432/katalog-skidok",""],["Mega Alina","2 dec – 8 ian","2027-01-08","–","https://mooldo.com/ru/catalog/mega-alina/2393/katalog-skidok",""],["Ocean Fish","1 dec – 8 ian","2027-01-08","–","https://mooldo.com/ru/catalog/ocean-fish/2347/katalog-skidok",""],["Nivalli","1 dec – 3 ian","2027-01-03","–","https://mooldo.com/ru/catalog/nivalli/2401/katalog-skidok",""],["Nanu Market","1 dec – 15 ian","2027-01-15","–","https://mooldo.com/ru/catalog/nanu-market/2319/katalog-skidok",""],["Green Hills","produse reduse, fără dată","","–","https://reduceri.md/company/green-hills","https://www.ghm.md"],["Dugheana","–","","gama: 1% (min. 100 MDL)","https://gama.maib.md/category/supermarketuri-produse-alimentare",""]],"CL":[["Shopping MallDova","Reduceri sezoniere la magazinele din mall (de ex. Noaptea reducerilor până la 70%, Colin’s până la 50% în octombrie). Nu am găsit o campanie generală activă pentru decembrie; vezi pagina de oferte.","https://shoppingmalldova.md/en/offers/discounts-of-up-to-50-2/","https://shoppingmalldova.md"],["Salamander (MallDova, etaj 2)","Încălțăminte pentru femei cu reduceri de 10–30% în catalogul online, fără dată de expirare.","https://www.salamander.md/ro/Catalog/Category/15?pn=1&sm=1&brand=12&minDP=10&maxDP=30&dept=3","https://www.salamander.md"],["Parteneri maib gama · haine și accesorii","Cu gama universal: MY INTIMISSIMI 5%, ENIGMA 5%, OVERLOCK.MD 3%, Donatti 3%, UPIM 2% (plată la POS maib), BLUKIDS 2%. Pe gama premium procentele sunt mai mari. Cashbackul majorat de 5% (Lulu, Hi-Tech, Promstore etc.) a fost 23 noiembrie – 6 decembrie și s-a încheiat.","https://gama.maib.md/category/imbracaminte-incaltaminte-accesorii","https://gama.maib.md/partner/upim"]],"G":[["Rompetrol",27.97,30.22,"bd. Mircea cel Bătrân 25/3|Alba Iulia 77/3|Arborilor 9/3|Burebista 112/1|Burebista 3/1|Calea Ieșilor 75|Calea Ieșilor 4|Calea Moșilor 1|Calea Orheiului 108/1|Calea Orheiului 86|Dr. Tudor Strișcă 6|Ginta Latină 2|Industrială|Ion Creangă 1/1|Ion Pelivan 2/1|Ismail 83|Meșterul Manole|Meșterul Manole 2/1|Mihai Viteazul 10|Miorița 13|Miorița 3/6|Petricani|Petricani 32|Trandafirilor 24/1|Tudor Vladimirescu 25|Tudor Vladimirescu 4|Uzinelor 165/2|Uzinelor 88|Vadul lui Vodă 112|bd. Dacia 54/1|Pan Halippa 9|șos. Muncești 31|șos. Muncești 121",1],["Rompetrol",null,null,"Tudor Vladimirescu (fără preț)"],["Now Oil",27.97,30.22,"Chișinău 7|Muncești 117|Calea Orheiului 32|Meșterul Manole 14/2|Petricani 32|Milescu-Spătarul 8/4|șos. Muncești 801/1",1],["Petrom",27.97,30.22,"bd. Decebal 99/3|Piața Iulius Cezar 1|Alba Iulia 117|Calea Orheiului 112/1|Grădina Botanică 269|N. Milescu Spătarul 11/1|Petricani 13|Pădurii 25|Sarmizegetusa 24|Calea Orheiului 109|Ismail 114/1|Meșterul Manole 3|Uzinelor 104|șos. Balcani 3/3|șos. Hâncești",1],["Lukoil",28.2,29.61,"Alba Iulia 73|Albișoara 21|Alecu Russo 16|Alecu Russo 47|Pușkin 58/1|Alexandru Botezatu 10|Calea Moșilor 31|Cojocarilor 2|Grădina Botanică 20|Ion Creangă 88|Lunca Bâcului 26|Mihai Viteazul 15|Mihai Viteazul 20|Studenților 8/1|Tudor Vladimirescu 1/8|Valea Crucii 25|bd. Dacia 87|bd. Decebal 4|Arborilor 17|Calea Basarabiei 34|Deleanu 16|Ismail 116/A|Melestiu 20/2|Vadul lui Vodă 110|șos. Balcani 20|șos. Hâncești 94",1],["Lukoil",27.97,30.22,"șos. Muncești 366|șos. Muncești 793/1",1],["Bemol",28.2,29.61,"bd. Dacia 59/1|bd. Renașterii Naționale 11|Calea Ieșilor 83|Mihail Sadoveanu 1A|Calea Basarabiei|Melestiu 24/6|Mihai Viteazul 18/1|șos. Hâncești 146/3|șos. Muncești 801/8",1],["Vento",null,null,"Băcioii Noi 30|Grădina Botanică 4/1|Spicului 1|Calea Ieșilor 77|N. Testemițanu 9/1|Vadul lui Vodă 21/3"],["Vento",null,null,"șos. Muncești 97 (fără preț)"],["E-GAZ",28.15,29.56,"Albișoara 19"],["E-GAZ",null,null,"Meșterul Manole 14/2 (fără preț)|Calea Moșilor 27 (fără preț)|Petricani 1 (fără preț)|Petricani 206 (fără preț)|Uzinelor 8/1 (fără preț)"],["Fox Petrol",28.17,29.57,"șos. Muncești 269/1"],["Fox Petrol",null,null,"Burebista 118/1 (fără preț)|Calea Basarabiei 16 (fără preț)"],["PrimOil",28.1,null,"Grădina Botanică 2|Varnița 2/3A|șos. Hâncești 146/3"],["Tirex Petrol",27.95,29.45,"Interacces oil Chișinău"],["Tirex Petrol",null,null,"Lunca Bâcului 41 (fără preț)|Socoleni 5 (fără preț)|Vadul lui Vodă 31 (fără preț)|bd. Mircea cel Bătrân 13/3 (fără preț)|șos. Muncești 280/1 (fără preț)|șos. Muncești 631/1 (fără preț)"],["TLX",27.65,29.23,"Petricani 1|Meșterul Manole 9"],["Avante",28.2,29.61,"Arborilor 19|Grenoble 120",1],["Pemo",null,29.57,"Chișinău"],["Altele",null,null,"AUTO-MAR (fără preț)|Basapetrol (fără preț)|DETOIL (fără preț)|EUROFUEL (fără preț)"]],"VMSA":[["09.12.2026","Obligațiuni de stat cu dobândă fixă","10 ani",9.5,"https://mf.gov.md/ro/content/licita%C8%9Bie-vms-09122026-termenul-10-ani-0"],["02.12.2026","Bonuri de trezorerie","91 zile",5.28,"https://mf.gov.md/ro/content/licita%C8%9Bie-vms-02122026-termenul-91"],["02.12.2026","Bonuri de trezorerie","182 zile",13.94,"https://mf.gov.md/ro/content/licita%C8%9Bie-vms-02122026-termenul-182"],["02.12.2026","Bonuri de trezorerie","364 zile",14.97,"https://mf.gov.md/ro/content/licita%C8%9Bie-vms-02122026-termenul-364"],["11.11.2026","Obligațiuni de stat cu dobândă fixă","5 ani",8.25,"https://mf.gov.md/ro/content/licita%C8%9Bie-vms-11112026-termenul-5-ani"],["07.10.2026","Obligațiuni de stat cu dobândă fixă","3 ani",7.85,"https://mf.gov.md/ro/content/licita%C8%9Bie-vms-07102026-termenul-3-ani"],["07.10.2026","Obligațiuni de stat cu dobândă fixă","2 ani",7.75,"https://mf.gov.md/ro/content/licita%C8%9Bie-vms-07102026-termenul-2-ani"]]};window.SNAPT='2026-12-15T15:54:33.171Z';Object.keys(EMB).forEach(function(k){window[k]=EMB[k]});
+art();
+render();
+function applySnap(o){['UPD','EVP','FU','FX','DEP','EV','EVEND','CB','SM','CL','G','VMSA'].forEach(function(k){if(o[k]!==undefined)window[k]=o[k]});render()}
+var DATA_URLS=['data.json'];
+var loading=false;
+function loadData(manual){if(loading)return;loading=true;var b=$('refresh'),st=$('loadstatus');if(b)b.disabled=true;if(st)st.textContent=' Se verifică datele…';fetch('data.json?t='+Date.now(),{cache:'no-store',credentials:'same-origin'}).then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}).then(function(o){var required=['FX','FU','DEP','EV','CB','SM','CL','G','VMSA'];if(!o||required.some(function(k){return o[k]===undefined}))throw new Error('Pachetul de date este incomplet');window.SNAPT=o.updated||window.SNAPT;applySnap(o);if(st)st.textContent='Ultimul set publicat a fost reîncărcat. Pentru date noi din surse, pornește actualizarea GitHub Actions.'}).catch(function(e){if(st)st.textContent='Nu s-a putut descărca setul publicat; se păstrează datele deja afișate. ('+e.message+')'}).finally(function(){loading=false;if(b)b.disabled=false})}
+loadData();
+document.addEventListener('visibilitychange',function(){if(!document.hidden)loadData()});
+window.addEventListener('pageshow',function(){loadData()});
+(async function(){try{if(!window.claude)return;var c=await window.claude.use('db');if(!c)return;c.doc('snapshot/latest').onSnapshot(function(sn){if(sn.exists){var d=sn.data();window.SNAPT=d.updated;applySnap(JSON.parse(d.json))}})}catch(e){}})();
+</script>
 </body>
 </html>
