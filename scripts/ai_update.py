@@ -1,43 +1,48 @@
 #!/usr/bin/env python3
-"""Actualizează cu Claude API + căutare web ce nu poate fi citit simplu dintr-o pagină:
-plafonul ANRE de mâine, eVMS, depozite, cashback, cataloage, mall-uri.
-Necesită secretul ANTHROPIC_API_KEY. Fiecare secțiune e validată; dacă ceva nu iese bine, rămâne valoarea veche."""
+"""Actualizează secțiunile greu de extras folosind Gemini API (nivel gratuit).
+Necesită secretul GEMINI_API_KEY; nu necesită Anthropic și nu configurează facturare.
+Fiecare secțiune este validată; la eroare, datele existente sunt păstrate.
+"""
 import json, os, re, sys, datetime as dt, zoneinfo
-import anthropic
+from google import genai
+from google.genai import types
 
-MODEL = os.environ.get("ANTHROPIC_MODEL", "claude-sonnet-5-5")
+MODEL = os.environ.get("GEMINI_MODEL", "gemini-2.5-flash")
 TZ = zoneinfo.ZoneInfo("Europe/Chisinau")
 SCURT = ["ian","feb","mar","apr","mai","iun","iul","aug","sep","oct","noi","dec"]
-client = anthropic.Anthropic()
-TOOLS = [{"type": "web_search_20250305", "name": "web_search", "max_uses": 8}]
+client = genai.Client(api_key=os.environ["GEMINI_API_KEY"])
+
 SYSTEM = ("Ești un asistent care actualizează date financiare și de consum din Republica Moldova. "
-          "Folosește căutarea web, preferă surse oficiale și recente, nu inventa nimic. "
-          "Răspunde EXCLUSIV cu JSON valid, fără text înainte sau după, fără ```.")
+          "Folosește Google Search pentru informații recente, preferă sursele oficiale și nu inventa date. "
+          "Returnează exclusiv JSON valid, fără explicații și fără blocuri Markdown.")
 
 def extract_json(text):
-    text = text.strip()
+    text = (text or "").strip()
     if text.startswith("```"):
         text = re.sub(r"^```(?:json)?|```$", "", text, flags=re.M).strip()
     m = re.search(r"[\[{]", text)
-    if not m: raise ValueError("fără JSON")
+    if not m: raise ValueError("răspuns fără JSON")
     end = max(text.rfind("}"), text.rfind("]"))
     return json.loads(text[m.start():end + 1])
 
 def ask(now, name, current, task, sources):
-    prompt = (f"Azi este {now:%d.%m.%Y}, ora {now:%H:%M} (Chișinău).\nSecțiunea: {name}\n"
-              f"Date curente (JSON):\n{json.dumps(current, ensure_ascii=False)}\n\nSarcină: {task}\n"
-              f"Surse recomandate: {sources}\n"
-              "Reguli: păstrează EXACT aceeași structură; modifică doar ce s-a schimbat; scoate ofertele expirate "
-              "(data de expirare < azi); adaugă oferte noi doar dacă le-ai găsit pe o sursă oficială; "
-              "dacă nu găsești nimic nou, returnează datele curente neschimbate. Returnează doar JSON.")
-    msgs = [{"role": "user", "content": prompt}]
-    for _ in range(6):
-        r = client.messages.create(model=MODEL, max_tokens=8000, system=SYSTEM, tools=TOOLS, messages=msgs)
-        if r.stop_reason == "pause_turn":
-            msgs.append({"role": "assistant", "content": r.content}); continue
-        text = "".join(b.text for b in r.content if b.type == "text")
-        return extract_json(text)
-    raise RuntimeError("prea multe pauze")
+    prompt = (f"{SYSTEM}\nAzi este {now:%d.%m.%Y}, ora {now:%H:%M} (Chișinău).\n"
+              f"Secțiunea: {name}\nDate curente (JSON):\n{json.dumps(current, ensure_ascii=False)}\n\n"
+              f"Sarcină: {task}\nSurse recomandate: {sources}\n"
+              "Reguli: păstrează EXACT structura datelor; modifică doar informațiile confirmate; "
+              "elimină ofertele expirate; adaugă oferte numai dacă există o sursă verificabilă. "
+              "Dacă nu găsești informații noi, returnează datele curente neschimbate. "
+              "Nu inventa dobânzi, date, linkuri sau promoții. Returnează doar JSON.")
+    response = client.models.generate_content(
+        model=MODEL,
+        contents=prompt,
+        config=types.GenerateContentConfig(
+            tools=[types.Tool(google_search=types.GoogleSearch())],
+            temperature=0.1,
+            max_output_tokens=8000,
+        ),
+    )
+    return extract_json(response.text)
 
 URL = re.compile(r"^https?://")
 DATE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
