@@ -13,17 +13,17 @@ jobs:
   update:
     runs-on: ubuntu-latest
     env:
-      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install requests beautifulsoup4 lxml anthropic
+      - run: pip install requests beautifulsoup4 lxml google-genai
       - name: Date din surse directe (BNM, bănci, stații)
         run: python scripts/update.py
-      - name: Date cu Claude și căutare web (ANRE de mâine, eVMS, depozite, cashback, cataloage)
-        if: env.ANTHROPIC_API_KEY != ''
+      - name: Date cu Gemini și Google Search (ANRE de mâine, eVMS, depozite, cashback, cataloage)
+        if: env.GEMINI_API_KEY != ''
         run: python scripts/ai_update.py
       - name: Salvează dacă s-a schimbat ceva
         run: |
