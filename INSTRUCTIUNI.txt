@@ -1,0 +1,23 @@
+# Banii mei · Moldova — repararea afișării datelor
+
+## Important
+Înlocuiește DOAR fișierul `index.html` din rădăcina repository-ului GitHub.
+NU înlocui `data.json`, `scripts/` sau `.github/workflows/` cu fișiere din arhivele vechi.
+
+Această versiune:
+- afișează butoanele de reîncărcare și deschidere GitHub Actions;
+- descarcă `data.json` la fiecare deschidere cu cache dezactivat și parametru anti-cache;
+- reîncarcă datele la revenirea în filă;
+- elimină integrarea veche Claude snapshot, care putea suprascrie datele publicate;
+- păstrează designul și componentele existente.
+
+## Instalare
+1. Deschide repository-ul `iuriebrenister-svg/banii-md`.
+2. Deschide `index.html` → Edit (creion).
+3. Înlocuiește tot conținutul cu fișierul `index.html` din această arhivă.
+4. Commit changes.
+5. Așteaptă terminarea workflow-ului `pages-build-deployment`.
+6. Deschide site-ul cu Ctrl+F5.
+
+Butonul „Reîncarcă datele publicate” doar descarcă ultimul `data.json` deja publicat.
+Butonul „Pornește actualizarea surselor” deschide GitHub Actions; pentru pornire trebuie să fii autentificat și să apeși Run workflow.
