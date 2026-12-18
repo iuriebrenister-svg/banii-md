@@ -39,8 +39,7 @@ def ask(now, name, current, task, sources):
         config=types.GenerateContentConfig(
             tools=[types.Tool(google_search=types.GoogleSearch())],
             temperature=0.1,
-            max_output_tokens=16000,
-            thinking_config=types.ThinkingConfig(thinking_budget=0),
+            max_output_tokens=8000,
         ),
     )
     return extract_json(response.text)
@@ -58,10 +57,7 @@ def main():
     now = dt.datetime.now(TZ)
     d = json.load(open("data.json", encoding="utf-8"))
     ok = []
-    done = set(d.get("ok", []))     # secțiuni deja actualizate direct din surse de update.py
-    def run(name, current, task, sources, validate, apply, skip_if=None):
-        if skip_if and skip_if in done:
-            print(f"[AI] {name}: sărit (actualizat direct din sursă)"); return
+    def run(name, current, task, sources, validate, apply):
         try:
             out = ask(now, name, current, task, sources)
             if not validate(out): raise ValueError("structură invalidă")
@@ -70,48 +66,45 @@ def main():
             print(f"[EROARE AI] {name}: {e}", file=sys.stderr)
 
     def apply_next(x):
-        d["FU"]["next"] = x      # istoricul se completează doar când plafonul devine valabil
-
-    def merge_cb(x):
-        new = {r["l"]: r for r in x}
-        keep = [r for r in d["CB"] if r["l"] not in new]
-        d["CB"] = keep + list(new.values())
-    def merge_cl(x):
-        new = {r[2]: r for r in x}
-        keep = [r for r in d["CL"] if r[2] not in new]
-        d["CL"] = keep + list(new.values())
-
+        d["FU"]["next"] = x
+        if x:
+            m = re.match(r"(\d+)\s+(\w+)", x["d"])
+            luni = ["ianuarie","februarie","martie","aprilie","mai","iunie","iulie","august","septembrie","octombrie","noiembrie","decembrie"]
+            if m and m.group(2) in luni:
+                label = f"{int(m.group(1))} {SCURT[luni.index(m.group(2))]}"
+                row = [label, f"{x['b']:.2f}".replace(".", ","), f"{x['m']:.2f}".replace(".", ",")]
+                h = [r for r in d["FU"].get("hist", []) if r[0] != label] + [row]
+                d["FU"]["hist"] = h[-14:]
     run("plafon ANRE de mâine", d["FU"].get("next"),
         'Găsește plafonul ANRE pentru ziua următoare (benzină standard 95 și motorină standard, în lei/litru). '
         'Format: {"d":"15 decembrie 2026","b":28.21,"m":29.31}. Dacă ANRE nu l-a publicat încă, returnează null.',
-        "anre.md, știri tv8.md, bani.md, realitatea.md, ipn.md de azi", v_next, apply_next,
-        skip_if=None if dt.datetime.now(TZ).hour >= 12 else "ANRE")
+        "anre.md, știri tv8.md, bani.md, realitatea.md, ipn.md de azi", v_next, apply_next)
 
     def apply_ev(x): d["EVP"], d["EVEND"], d["EV"] = x["EVP"], x["EVEND"], x["EV"]
     run("eVMS", {"EVP": d["EVP"], "EVEND": d["EVEND"], "EV": d["EV"]},
         'Găsește sesiunea de subscriere eVMS (titluri de stat pentru persoane fizice) în curs sau cea mai apropiată. '
         'EVP = perioada ca text, EVEND = ultima zi (YYYY-MM-DD), EV = [[ani, dobândă%], ...].',
-        "evms.md, mf.gov.md, știri bani.md, ipn.md", v_ev, apply_ev, skip_if="eVMS")
+        "evms.md, mf.gov.md, știri bani.md, ipn.md", v_ev, apply_ev)
 
     run("depozite", d["DEP"],
         'Actualizează cea mai bună ofertă de depozit în lei pe 12–13 luni pentru fiecare dintre cele 10 bănci licențiate din Moldova. '
         'Fiecare rând: [bancă · produs, condiții, dobândă%, link]. Ordonează descrescător după dobândă.',
-        "finmarket.md/depozite și paginile oficiale ale băncilor", v_dep, lambda x: d.__setitem__("DEP", x), skip_if="depozite")
+        "finmarket.md/depozite și paginile oficiale ale băncilor", v_dep, lambda x: d.__setitem__("DEP", x))
 
     run("cashback", d["CB"],
         'Actualizează campaniile de cashback și reduceri pe carduri. Grupuri (g) permise: maib, MICB, Eximbank, Moldcell, Paynet, Mastercard. '
         'Câmpuri: g (grup), t (titlu), d (detalii și condiții), u (expirare YYYY-MM-DD sau ""), l (link sursă). '
         'Include maib gama universal, maib liber, Moldindconbank (Mastercard/Visa), Eximbank/Intesa Sanpaolo, Moldcell Money, Paynet și campaniile Mastercard (Zilele Mastercard).',
-        "maib.md, gama.maib.md, micb.md, intesasanpaolobank.md, moldcell.md, paynet.md, priceless.com", v_cb, merge_cb)
+        "maib.md, gama.maib.md, micb.md, intesasanpaolobank.md, moldcell.md, paynet.md, priceless.com", v_cb, lambda x: d.__setitem__("CB", x))
 
     run("cataloage supermarketuri", d["SM"],
         'Actualizează cataloagele curente ale supermarketurilor din Moldova. Rând: [magazin, perioadă ca text, expirare YYYY-MM-DD sau "", avantaj card, link catalog, site magazin sau ""]. '
         'Păstrează avantajele de card (maib gama 1% la Linella/Fidesco/Dugheana; Mastercard salarial/social 10% luni la Linella) și rândurile fără dată (Green Hills, Dugheana).',
-        "mooldo.com, redu.md, croco.md, reduceri.md", v_sm, lambda x: d.__setitem__("SM", x), skip_if="cataloage")
+        "mooldo.com, redu.md, croco.md, reduceri.md", v_sm, lambda x: d.__setitem__("SM", x))
 
     run("mall-uri și haine", d["CL"],
         'Actualizează reducerile la mall-uri, haine și încălțăminte din Moldova. Rând: [nume, descriere cu date, link sursă, link site]. Păstrează rândul cu partenerii maib gama (haine).',
-        "shoppingmalldova.md, gama.maib.md, siturile magazinelor", v_cl, merge_cl)
+        "shoppingmalldova.md, gama.maib.md, siturile magazinelor", v_cl, lambda x: d.__setitem__("CL", x))
 
     if ok:
         d["updated"] = now.astimezone(dt.timezone.utc).isoformat()

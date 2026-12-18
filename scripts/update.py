@@ -65,14 +65,7 @@ def strip_brand(left):
             return " ".join(w[k:-k])
     return left
 
-def fresh_enough(text, now):
-    """Prețul stației e acceptat dacă a fost actualizat în ultimele 3 zile (nu doar „azi”)."""
-    md = re.search(r"Actualizat la (\d+)\s", text)
-    return bool(md and (now.day - int(md.group(1))) % 31 <= 3)
-
 def update_fuel(d, now):
-    FU = d["FU"]
-    capb, capm = FU["cap"]["b"], FU["cap"]["m"]      # plafonul oficial ANRE, nu max. prețurilor din stații
     stations, seen = [], set()
     for p in range(1, 10):
         url = "https://petromap.eu/country/md/chisinau" + (f"?page={p}" if p > 1 else "")
@@ -90,54 +83,54 @@ def update_fuel(d, now):
             addr = strip_brand(left) or left
             mb = re.search(r"Super 95 \(E5\)\s*([\d.,]+)\s*MDL", text)
             mm = re.search(r"Diesel\s*([\d.,]+)\s*MDL", text)
-            ok = fresh_enough(text, now)
-            b = float(mb.group(1).replace(",", ".")) if mb and ok else None
-            m = float(mm.group(1).replace(",", ".")) if mm and ok else None
-            # un preț peste plafon e imposibil: e vechi sau greșit, deci se limitează la plafon
-            clip = False
-            if b is not None and b > capb + 0.005: b, clip = capb, True
-            if m is not None and m > capm + 0.005: m, clip = capm, True
-            stations.append((net, addr, b, m, clip))
+            md = re.search(r"Actualizat la (\d+)\s", text)
+            fresh = bool(md and int(md.group(1)) == now.day)
+            b = float(mb.group(1).replace(",", ".")) if mb and fresh else None
+            m = float(mm.group(1).replace(",", ".")) if mm and fresh else None
+            stations.append((net, addr, b, m))
         if not found: break
-    priced = [s for s in stations if s[2] is not None or s[3] is not None]
+    priced = [s for s in stations if s[2] is not None]
     if len(priced) < 10:
-        raise RuntimeError(f"petromap: prea puține stații cu preț recent ({len(priced)})")
+        raise RuntimeError(f"petromap: prea puține stații actualizate azi ({len(priced)})")
+    capb = max(s[2] for s in priced)
+    capm = max(s[3] for s in priced if s[3] is not None)
     label = f"{now.day} {SCURT[now.month-1]}"
-    real_b = [s[2] for s in priced if s[2] is not None and not s[4]] or [capb]
-    real_m = [s[3] for s in priced if s[3] is not None and not s[4]] or [capm]
-    minb, minm = min(real_b), min(real_m)
-    who = [f"{s[0]} {s[1]}" for s in priced if s[2] == minb and not s[4]][:2]
+    FU = d["FU"]
+    FU["cap"] = {"d": f"{now.day} {LUNI[now.month-1]} {now.year}", "b": capb, "m": capm}
     FU["sd"] = f"{now.day} {LUNI[now.month-1]} {now.year}"
-    FU["min"] = {"d": label, "b": minb, "m": minm, "s": (" și ".join(who) or "—") + ", Chișinău"}
-    bs = [s[2] for s in priced if s[2] is not None]; ms = [s[3] for s in priced if s[3] is not None]
-    FU["pk"] = {"d": label, "b": round(sum(bs)/len(bs), 2), "m": round(sum(ms)/len(ms), 2),
-                "s": "media stațiilor din Chișinău cu preț raportat (limitată la plafon)"}
+    row = [label, fmt2(capb), fmt2(capm)]
+    hist = FU.get("hist", [])
+    if not hist or hist[-1][0] != label:
+        hist.append(row)
+    else:
+        hist[-1] = row
+    FU["hist"] = hist[-14:]
+    minb = min(s[2] for s in priced)
+    minm = min(s[3] for s in priced if s[3] is not None)
+    who = [f"{s[0]} {s[1]}" for s in priced if s[2] == minb][:2]
+    FU["min"] = {"d": label, "b": minb, "m": minm, "s": " și ".join(who) + ", Chișinău"}
+    bs = [s[2] for s in priced]; ms = [s[3] for s in priced if s[3] is not None]
+    FU["pk"] = {"d": label, "b": round(sum(bs)/len(bs), 2), "m": round(sum(ms)/len(ms), 2), "s": "media stațiilor din Chișinău cu preț raportat"}
     groups = {}
-    for net, addr, b, m, clip in stations:
-        both_cap = clip and (b in (None, capb)) and (m in (None, capm))
-        groups.setdefault((net, b, m, bool(both_cap)), []).append(addr if (b is not None or m is not None) else addr + " (fără preț)")
+    for net, addr, b, m in stations:
+        groups.setdefault((net, b, m), []).append(addr if b is not None or m is not None else addr + " (fără preț)")
     G = []
     for net in ORDER:
-        for (n, b, m, flag), addrs in sorted(groups.items(), key=lambda kv: (kv[0][1] is None, kv[0][1] or 0)):
-            if n == net:
-                row = [n, b, m, "|".join(addrs)]
-                if flag: row.append(1)
-                G.append(row)
+        for (n, b, m), addrs in sorted(groups.items(), key=lambda kv: (kv[0][1] is None, kv[0][1] or 0)):
+            if n == net: G.append([n, b, m, "|".join(addrs)])
     d["G"] = G
 
 
 # ---------- ANRE: plafon de azi și de mâine ----------
 def parse_anre(text):
-    t = re.sub(r"\s+", " ", text)
-    m = re.search(r"(?:aplicabil|valabil)[^\d]{0,60}?(\d\d\.\d\d\.\d{4})(?:\s*[-–]\s*(\d\d\.\d\d\.\d{4}))?", t)
-    b = re.search(r"Benzin[ăa]\s*(?:standard\s*)?(?:COR\s*)?95[^\d]{0,40}?(\d+[.,]\d{2})", t)
-    mo = re.search(r"Motorin[ăa]\s*(?:standard)?[^\d]{0,40}?(\d+[.,]\d{2})", t)
+    m = re.search(r"aplicabil pentru perioada\s+(\d\d\.\d\d\.\d{4})\s*-\s*(\d\d\.\d\d\.\d{4})", text) or \
+        re.search(r"aplicabil pentru (?:ziua|data de)\s+(\d\d\.\d\d\.\d{4})()", text)
+    b = re.search(r"Benzin[ăa]\s*95[^\d]{0,40}?(\d+,\d{2})", text)
+    mo = re.search(r"Motorin[ăa][^\d]{0,40}?(\d+,\d{2})", text)
     if not (m and b and mo): raise RuntimeError("ANRE: format neașteptat")
     p = lambda x: dt.datetime.strptime(x, "%d.%m.%Y").date()
-    pb, pm = float(b.group(1).replace(",", ".")), float(mo.group(1).replace(",", "."))
-    if not (15 < pb < 60 and 15 < pm < 60): raise RuntimeError(f"ANRE: valori imposibile {pb}/{pm}")
     start = p(m.group(1)); end = p(m.group(2)) if m.group(2) else start
-    return start, end, pb, pm
+    return start, end, float(b.group(1).replace(",", ".")), float(mo.group(1).replace(",", "."))
 
 def update_anre(d, now):
     text = BeautifulSoup(get("https://anre.md/").text, "lxml").get_text("\n")
@@ -151,11 +144,11 @@ def update_anre(d, now):
         FU["hist"] = h[-14:]
     if start <= today <= end:
         FU["cap"] = {"d": f"{start.day}–{end.day} {LUNI[end.month-1]} {end.year}" if end > start else ld(start), "b": b, "m": m}
-        FU["capd"] = today.isoformat()
         hist_set(today, b, m)
         if FU.get("next") and FU["next"].get("d", "").startswith(str(today.day) + " "): FU["next"] = None
     elif start > today:
-        FU["next"] = {"d": ld(start), "b": b, "m": m}   # plafonul de mâine NU intră în istoric până nu devine valabil
+        FU["next"] = {"d": ld(start), "b": b, "m": m}
+        hist_set(start, b, m)
     else:
         raise RuntimeError("ANRE: perioadă expirată")
 
@@ -178,16 +171,15 @@ def parse_croco(soup):
 def update_catalogs(d, now):
     rows = parse_croco(BeautifulSoup(get("https://croco.md/ro/category/supermarkets").text, "lxml"))
     if len(rows) < 5: raise RuntimeError(f"croco: doar {len(rows)} cataloage")
-    today = now.date()
-    keep = [r for r in d["SM"] if r[2] == "" or dt.date.fromisoformat(r[2]) >= today]   # scoate expirate, păstrează restul
-    have = {(r[0].lower(), r[2]) for r in keep}
+    today = now.date(); out = []; seen = set()
     for name, until, href in sorted(rows, key=lambda r: r[1]):
-        if until < today or (name.lower(), until.isoformat()) in have: continue
+        if until < today or (name, href) in seen: continue
+        seen.add((name, href))
         site, card = SITES.get(name.replace("Nr.1", "Nr1").replace("Metro", "METRO"), ("", "–"))
         if href.startswith("/"): href = "https://croco.md" + href
-        keep.append([name, f"până la {until:%d.%m.%Y}", until.isoformat(), card, href, site])
-        have.add((name.lower(), until.isoformat()))
-    d["SM"] = sorted(keep, key=lambda r: (r[2] == "", r[2]))
+        out.append([name, f"până la {until:%d.%m.%Y}", until.isoformat(), card, href, site])
+    keep = [r for r in d["SM"] if r[2] == ""]
+    d["SM"] = out + keep
 
 # ---------- Depozite: finmarket.md ----------
 BANKMAP = [("EuroCreditBank", "EuroCreditBank"), ("COMERŢBANK", "Comerțbank"), ("COMERȚBANK", "Comerțbank"), ("Finanţe", "FinComBank"), ("Finanțe", "FinComBank"),
@@ -239,24 +231,21 @@ def update_evms(d, now):
     raise RuntimeError("eVMS: anunț negăsit")
 
 # ---------- Cashback Moldindconbank: promoțiile active ----------
-MICB_KW = re.compile(r"cashback|card|mastercard|visa|apple pay|google pay", re.I)
 def update_micb(d, now):
     soup = BeautifulSoup(get("https://micb.md/").text, "lxml")
-    today = now.date(); new = []
+    today = now.date(); items = []
     for a in soup.find_all("a", href=re.compile(r"/promotions?/")):
         title = a.get_text(" ", strip=True)
-        if len(title) < 20 or not MICB_KW.search(title): continue
+        if len(title) < 20: continue
         ctx = (a.parent.parent or a.parent).get_text(" ", strip=True)
         m = re.search(r"(\d\d\.\d\d\.\d{4})\s*[-–]\s*(\d\d\.\d\d\.\d{4})", ctx) or re.search(r"[Pp][âa]n[ăa] (?:pe|la)\s+(\d\d\.\d\d\.\d{4})()", ctx)
         if not m: continue
         end = dt.datetime.strptime(m.group(2) or m.group(1), "%d.%m.%Y").date()
         if end < today: continue
         href = a["href"] if a["href"].startswith("http") else "https://micb.md" + a["href"]
-        new.append({"g": "MICB", "t": title, "d": "Detalii și condiții pe pagina promoției.", "u": end.isoformat(), "l": href})
-    links = {x["l"] for x in d["CB"]}
-    added = [x for x in new if x["l"] not in links]
-    if not new: raise RuntimeError("micb: nicio promoție de card găsită")
-    d["CB"] = d["CB"] + added
+        items.append({"g": "MICB", "t": title, "d": "Detalii și condiții pe pagina promoției.", "u": end.isoformat(), "l": href})
+    if len(items) < 2: raise RuntimeError("micb: prea puține promoții")
+    d["CB"] = [x for x in d["CB"] if not (x["g"] == "MICB" and x["l"].startswith("https://micb.md"))] + items
 
 # ---------- VMS: rezultatele licitațiilor (mf.gov.md) ----------
 def update_vmsa(d, now):
@@ -285,18 +274,13 @@ def main():
     now = dt.datetime.now(TZ)
     d = json.load(open("data.json", encoding="utf-8"))
     ok = []
-    steps = (("BNM", update_bnm), ("bănci", update_banks), ("ANRE", update_anre), ("stații", update_fuel), ("cataloage", update_catalogs),
-             ("depozite", update_deposits), ("eVMS", update_evms), ("VMS", update_vmsa), ("cashback MICB", update_micb))
-    src = d.get("src", {})
-    for name, fn in steps:
+    for name, fn in (("BNM", update_bnm), ("bănci", update_banks), ("stații", update_fuel), ("ANRE", update_anre), ("cataloage", update_catalogs), ("depozite", update_deposits), ("eVMS", update_evms), ("VMS", update_vmsa), ("cashback MICB", update_micb)):
         try:
-            fn(d, now); ok.append(name); src[name] = now.astimezone(dt.timezone.utc).isoformat()
+            fn(d, now); ok.append(name)
         except Exception as e:
             print(f"[EROARE] {name}: {e}", file=sys.stderr)
-    d["src"] = src; d["ok"] = ok
-    if "BNM" in ok or "ANRE" in ok:
-        d["UPD"] = f"{now.day} {LUNI[now.month-1]} {now.year}, {now:%H:%M}"
     if ok:
+        d["UPD"] = f"{now.day} {LUNI[now.month-1]} {now.year}, {now:%H:%M}"
         d["updated"] = now.astimezone(dt.timezone.utc).isoformat()
         json.dump(d, open("data.json", "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     print("Actualizat:", ", ".join(ok) or "nimic")
